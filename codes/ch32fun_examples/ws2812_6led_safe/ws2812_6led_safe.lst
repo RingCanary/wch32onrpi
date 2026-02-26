@@ -1,0 +1,1973 @@
+
+ws2812_6led_safe.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .init:
+
+00000000 <InterruptVector>:
+	void InterruptVector()         __attribute__((naked)) __attribute((section(".init"))) __attribute((weak,alias("InterruptVectorDefault"))) __attribute((naked));
+	void InterruptVectorDefault()  __attribute__((naked)) __attribute((section(".init"))) __attribute((naked));
+	void InterruptVectorDefault( void )
+	{
+		#if !defined(FUNCONF_TINYVECTOR) || !FUNCONF_TINYVECTOR
+			asm volatile( DEFAULT_INTERRUPT_VECTOR_CONTENTS );
+   0:	2fe0006f          	j	2fe <handle_reset>
+   4:	00000000          	.word	0x00000000
+   8:	00000378          	.word	0x00000378
+   c:	00000386          	.word	0x00000386
+	...
+  30:	00000386          	.word	0x00000386
+  34:	00000000          	.word	0x00000000
+  38:	00000386          	.word	0x00000386
+  3c:	00000000          	.word	0x00000000
+  40:	00000386          	.word	0x00000386
+  44:	00000386          	.word	0x00000386
+  48:	00000386          	.word	0x00000386
+  4c:	00000386          	.word	0x00000386
+  50:	00000386          	.word	0x00000386
+  54:	00000386          	.word	0x00000386
+  58:	00000386          	.word	0x00000386
+  5c:	00000386          	.word	0x00000386
+  60:	00000aa6          	.word	0x00000aa6
+  64:	00000386          	.word	0x00000386
+  68:	00000386          	.word	0x00000386
+  6c:	00000386          	.word	0x00000386
+  70:	00000386          	.word	0x00000386
+  74:	00000386          	.word	0x00000386
+  78:	00000386          	.word	0x00000386
+  7c:	00000386          	.word	0x00000386
+  80:	00000386          	.word	0x00000386
+  84:	00000386          	.word	0x00000386
+  88:	00000386          	.word	0x00000386
+  8c:	00000386          	.word	0x00000386
+  90:	00000386          	.word	0x00000386
+  94:	00000386          	.word	0x00000386
+  98:	00000386          	.word	0x00000386
+  9c:	0001                	nop
+	...
+
+Disassembly of section .text:
+
+000000a0 <__mulsi3>:
+  a0:	862a                	mv	a2,a0
+  a2:	4501                	li	a0,0
+  a4:	0015f693          	andi	a3,a1,1
+  a8:	c291                	beqz	a3,ac <__mulsi3+0xc>
+  aa:	9532                	add	a0,a0,a2
+  ac:	8185                	srli	a1,a1,0x1
+  ae:	0606                	slli	a2,a2,0x1
+  b0:	f9f5                	bnez	a1,a4 <__mulsi3+0x4>
+  b2:	8082                	ret
+  b4:	0000                	unimp
+	...
+
+000000b8 <__divsi3>:
+  b8:	02054e63          	bltz	a0,f4 <__umodsi3+0x8>
+  bc:	0405c363          	bltz	a1,102 <__umodsi3+0x16>
+
+000000c0 <__hidden___udivsi3>:
+  c0:	862e                	mv	a2,a1
+  c2:	85aa                	mv	a1,a0
+  c4:	557d                	li	a0,-1
+  c6:	c215                	beqz	a2,ea <__hidden___udivsi3+0x2a>
+  c8:	4685                	li	a3,1
+  ca:	00b67863          	bgeu	a2,a1,da <__hidden___udivsi3+0x1a>
+  ce:	00c05663          	blez	a2,da <__hidden___udivsi3+0x1a>
+  d2:	0606                	slli	a2,a2,0x1
+  d4:	0686                	slli	a3,a3,0x1
+  d6:	feb66ce3          	bltu	a2,a1,ce <__hidden___udivsi3+0xe>
+  da:	4501                	li	a0,0
+  dc:	00c5e463          	bltu	a1,a2,e4 <__hidden___udivsi3+0x24>
+  e0:	8d91                	sub	a1,a1,a2
+  e2:	8d55                	or	a0,a0,a3
+  e4:	8285                	srli	a3,a3,0x1
+  e6:	8205                	srli	a2,a2,0x1
+  e8:	faf5                	bnez	a3,dc <__hidden___udivsi3+0x1c>
+  ea:	8082                	ret
+
+000000ec <__umodsi3>:
+  ec:	8286                	mv	t0,ra
+  ee:	3fc9                	jal	c0 <__hidden___udivsi3>
+  f0:	852e                	mv	a0,a1
+  f2:	8282                	jr	t0
+  f4:	40a00533          	neg	a0,a0
+  f8:	00b04763          	bgtz	a1,106 <__umodsi3+0x1a>
+  fc:	40b005b3          	neg	a1,a1
+ 100:	b7c1                	j	c0 <__hidden___udivsi3>
+ 102:	40b005b3          	neg	a1,a1
+ 106:	8286                	mv	t0,ra
+ 108:	3f65                	jal	c0 <__hidden___udivsi3>
+ 10a:	40a00533          	neg	a0,a0
+ 10e:	8282                	jr	t0
+
+00000110 <__modsi3>:
+ 110:	8286                	mv	t0,ra
+ 112:	0005c763          	bltz	a1,120 <__modsi3+0x10>
+ 116:	00054963          	bltz	a0,128 <__modsi3+0x18>
+ 11a:	375d                	jal	c0 <__hidden___udivsi3>
+ 11c:	852e                	mv	a0,a1
+ 11e:	8282                	jr	t0
+ 120:	40b005b3          	neg	a1,a1
+ 124:	fe055be3          	bgez	a0,11a <__modsi3+0xa>
+ 128:	40a00533          	neg	a0,a0
+ 12c:	3f51                	jal	c0 <__hidden___udivsi3>
+ 12e:	40b00533          	neg	a0,a1
+ 132:	8282                	jr	t0
+	...
+
+00000136 <mini_pad>:
+	if(pad_to == 0) pad_to = len;
+ 136:	c699                	beqz	a3,144 <mini_pad+0xe>
+	int overflow = 0;
+ 138:	4301                	li	t1,0
+	if(len > pad_to) {
+ 13a:	00b6d763          	bge	a3,a1,148 <mini_pad+0x12>
+		len = pad_to;
+ 13e:	85b6                	mv	a1,a3
+		overflow = 1;
+ 140:	4305                	li	t1,1
+ 142:	a019                	j	148 <mini_pad+0x12>
+	int overflow = 0;
+ 144:	4301                	li	t1,0
+	if(pad_to == 0) pad_to = len;
+ 146:	86ae                	mv	a3,a1
+	for(i = pad_to - len; i > 0; i --) {
+ 148:	8e8d                	sub	a3,a3,a1
+	char * pbuffer = buffer;
+ 14a:	87ba                	mv	a5,a4
+ 14c:	00e683b3          	add	t2,a3,a4
+	for(i = pad_to - len; i > 0; i --) {
+ 150:	40f382b3          	sub	t0,t2,a5
+ 154:	04504a63          	bgtz	t0,1a8 <mini_pad+0x72>
+ 158:	fff6c793          	not	a5,a3
+ 15c:	87fd                	srai	a5,a5,0x1f
+ 15e:	8efd                	and	a3,a3,a5
+ 160:	96ba                	add	a3,a3,a4
+ 162:	4781                	li	a5,0
+	for(i = len; i > 0; i --) {
+ 164:	40f58633          	sub	a2,a1,a5
+ 168:	00f682b3          	add	t0,a3,a5
+ 16c:	04c04263          	bgtz	a2,1b0 <mini_pad+0x7a>
+ 170:	fff5c793          	not	a5,a1
+ 174:	87fd                	srai	a5,a5,0x1f
+ 176:	8dfd                	and	a1,a1,a5
+ 178:	95b6                	add	a1,a1,a3
+	len = pbuffer - buffer;
+ 17a:	40e58533          	sub	a0,a1,a4
+	if(overflow) {
+ 17e:	02030463          	beqz	t1,1a6 <mini_pad+0x70>
+		for (i = 0; i < 3 && pbuffer > buffer; i ++) {
+ 182:	02b77263          	bgeu	a4,a1,1a6 <mini_pad+0x70>
+			*(pbuffer-- - 1) = '*';
+ 186:	02a00793          	li	a5,42
+ 18a:	fef58fa3          	sb	a5,-1(a1)
+ 18e:	fff58693          	addi	a3,a1,-1
+		for (i = 0; i < 3 && pbuffer > buffer; i ++) {
+ 192:	00d77a63          	bgeu	a4,a3,1a6 <mini_pad+0x70>
+			*(pbuffer-- - 1) = '*';
+ 196:	fef58f23          	sb	a5,-2(a1)
+ 19a:	ffe58693          	addi	a3,a1,-2
+		for (i = 0; i < 3 && pbuffer > buffer; i ++) {
+ 19e:	00d77463          	bgeu	a4,a3,1a6 <mini_pad+0x70>
+			*(pbuffer-- - 1) = '*';
+ 1a2:	fef58ea3          	sb	a5,-3(a1)
+}
+ 1a6:	8082                	ret
+		*(pbuffer++) = pad_char;
+ 1a8:	0785                	addi	a5,a5,1
+ 1aa:	fec78fa3          	sb	a2,-1(a5)
+	for(i = pad_to - len; i > 0; i --) {
+ 1ae:	b74d                	j	150 <mini_pad+0x1a>
+		*(pbuffer++) = *(ptr++);
+ 1b0:	00f50633          	add	a2,a0,a5
+ 1b4:	00064603          	lbu	a2,0(a2)
+ 1b8:	0785                	addi	a5,a5,1
+ 1ba:	00c28023          	sb	a2,0(t0)
+	for(i = len; i > 0; i --) {
+ 1be:	b75d                	j	164 <mini_pad+0x2e>
+
+000001c0 <_puts>:
+{
+ 1c0:	832a                	mv	t1,a0
+ 1c2:	852e                	mv	a0,a1
+	if(!buf) return len;
+ 1c4:	ce01                	beqz	a2,1dc <_puts+0x1c>
+	char * p0 = b->buffer;
+ 1c6:	00062283          	lw	t0,0(a2)
+	for (i = 0; i < len; i++) {
+ 1ca:	4701                	li	a4,0
+		if(b->pbuffer == b->buffer + b->buffer_len - 1) {
+ 1cc:	425c                	lw	a5,4(a2)
+	for (i = 0; i < len; i++) {
+ 1ce:	00a74863          	blt	a4,a0,1de <_puts+0x1e>
+	*(b->pbuffer) = 0;
+ 1d2:	00078023          	sb	zero,0(a5)
+	return b->pbuffer - p0;
+ 1d6:	4248                	lw	a0,4(a2)
+ 1d8:	40550533          	sub	a0,a0,t0
+}
+ 1dc:	8082                	ret
+		if(b->pbuffer == b->buffer + b->buffer_len - 1) {
+ 1de:	460c                	lw	a1,8(a2)
+ 1e0:	4214                	lw	a3,0(a2)
+ 1e2:	15fd                	addi	a1,a1,-1
+ 1e4:	96ae                	add	a3,a3,a1
+ 1e6:	fed786e3          	beq	a5,a3,1d2 <_puts+0x12>
+		*(b->pbuffer ++) = s[i];
+ 1ea:	00178693          	addi	a3,a5,1
+ 1ee:	c254                	sw	a3,4(a2)
+ 1f0:	00e306b3          	add	a3,t1,a4
+ 1f4:	0006c683          	lbu	a3,0(a3)
+	for (i = 0; i < len; i++) {
+ 1f8:	0705                	addi	a4,a4,1
+		*(b->pbuffer ++) = s[i];
+ 1fa:	00d78023          	sb	a3,0(a5)
+	for (i = 0; i < len; i++) {
+ 1fe:	b7f9                	j	1cc <_puts+0xc>
+
+00000200 <mini_itoa.part.0>:
+int mini_itoa(long value, unsigned int radix, int uppercase, int unsig, char *buffer)
+ 200:	1101                	addi	sp,sp,-32
+ 202:	ce06                	sw	ra,28(sp)
+ 204:	cc22                	sw	s0,24(sp)
+ 206:	ca26                	sw	s1,20(sp)
+	int	negative = 0;
+ 208:	c002                	sw	zero,0(sp)
+int mini_itoa(long value, unsigned int radix, int uppercase, int unsig, char *buffer)
+ 20a:	832a                	mv	t1,a0
+	if (value < 0 && !unsig) {
+ 20c:	00055763          	bgez	a0,21a <mini_itoa.part.0+0x1a>
+ 210:	e689                	bnez	a3,21a <mini_itoa.part.0+0x1a>
+		negative = 1;
+ 212:	4785                	li	a5,1
+		value = -value;
+ 214:	40a00333          	neg	t1,a0
+		negative = 1;
+ 218:	c03e                	sw	a5,0(sp)
+ 21a:	8a05                	andi	a2,a2,1
+ 21c:	06100413          	li	s0,97
+ 220:	c219                	beqz	a2,226 <mini_itoa.part.0+0x26>
+ 222:	04100413          	li	s0,65
+	int	negative = 0;
+ 226:	84ba                	mv	s1,a4
+		*(pbuffer++) = (digit < 10 ? '0' + digit : (uppercase ? 'A' : 'a') + digit - 10);
+ 228:	1459                	addi	s0,s0,-10
+		int digit = value % radix;
+ 22a:	851a                	mv	a0,t1
+ 22c:	c83a                	sw	a4,16(sp)
+ 22e:	c21a                	sw	t1,4(sp)
+ 230:	c62e                	sw	a1,12(sp)
+ 232:	c41a                	sw	t1,8(sp)
+ 234:	3d65                	jal	ec <__umodsi3>
+		*(pbuffer++) = (digit < 10 ? '0' + digit : (uppercase ? 'A' : 'a') + digit - 10);
+ 236:	47a5                	li	a5,9
+ 238:	4322                	lw	t1,8(sp)
+ 23a:	45b2                	lw	a1,12(sp)
+ 23c:	4742                	lw	a4,16(sp)
+ 23e:	0ff57693          	zext.b	a3,a0
+ 242:	06a7e163          	bltu	a5,a0,2a4 <mini_itoa.part.0+0xa4>
+ 246:	03068693          	addi	a3,a3,48
+ 24a:	0ff6f693          	zext.b	a3,a3
+ 24e:	00148793          	addi	a5,s1,1
+ 252:	00d48023          	sb	a3,0(s1)
+		value /= radix;
+ 256:	851a                	mv	a0,t1
+ 258:	c83a                	sw	a4,16(sp)
+		*(pbuffer++) = (digit < 10 ? '0' + digit : (uppercase ? 'A' : 'a') + digit - 10);
+ 25a:	c63e                	sw	a5,12(sp)
+		value /= radix;
+ 25c:	c42e                	sw	a1,8(sp)
+ 25e:	358d                	jal	c0 <__hidden___udivsi3>
+	} while (value > 0);
+ 260:	4692                	lw	a3,4(sp)
+ 262:	45a2                	lw	a1,8(sp)
+ 264:	47b2                	lw	a5,12(sp)
+ 266:	4742                	lw	a4,16(sp)
+		value /= radix;
+ 268:	832a                	mv	t1,a0
+	} while (value > 0);
+ 26a:	02b6fb63          	bgeu	a3,a1,2a0 <mini_itoa.part.0+0xa0>
+	if (negative)
+ 26e:	4682                	lw	a3,0(sp)
+ 270:	c699                	beqz	a3,27e <mini_itoa.part.0+0x7e>
+		*(pbuffer++) = '-';
+ 272:	02d00693          	li	a3,45
+ 276:	00d78023          	sb	a3,0(a5)
+ 27a:	00248793          	addi	a5,s1,2
+	len = (pbuffer - buffer);
+ 27e:	40e78533          	sub	a0,a5,a4
+	for (i = 0; i < len / 2; i++) {
+ 282:	01f55693          	srli	a3,a0,0x1f
+ 286:	96aa                	add	a3,a3,a0
+	*(pbuffer) = '\0';
+ 288:	00078023          	sb	zero,0(a5)
+	for (i = 0; i < len / 2; i++) {
+ 28c:	8685                	srai	a3,a3,0x1
+ 28e:	4601                	li	a2,0
+ 290:	17fd                	addi	a5,a5,-1
+ 292:	00d64b63          	blt	a2,a3,2a8 <mini_itoa.part.0+0xa8>
+}
+ 296:	40f2                	lw	ra,28(sp)
+ 298:	4462                	lw	s0,24(sp)
+ 29a:	44d2                	lw	s1,20(sp)
+ 29c:	6105                	addi	sp,sp,32
+ 29e:	8082                	ret
+		*(pbuffer++) = (digit < 10 ? '0' + digit : (uppercase ? 'A' : 'a') + digit - 10);
+ 2a0:	84be                	mv	s1,a5
+ 2a2:	b761                	j	22a <mini_itoa.part.0+0x2a>
+ 2a4:	96a2                	add	a3,a3,s0
+ 2a6:	b755                	j	24a <mini_itoa.part.0+0x4a>
+		char j = buffer[i];
+ 2a8:	00c705b3          	add	a1,a4,a2
+		buffer[i] = buffer[len-i-1];
+ 2ac:	0007c283          	lbu	t0,0(a5)
+		char j = buffer[i];
+ 2b0:	0005c303          	lbu	t1,0(a1)
+	for (i = 0; i < len / 2; i++) {
+ 2b4:	0605                	addi	a2,a2,1
+		buffer[i] = buffer[len-i-1];
+ 2b6:	00558023          	sb	t0,0(a1)
+		buffer[len-i-1] = j;
+ 2ba:	00678023          	sb	t1,0(a5)
+	for (i = 0; i < len / 2; i++) {
+ 2be:	bfc9                	j	290 <mini_itoa.part.0+0x90>
+
+000002c0 <_write.constprop.0>:
+		else {
+			while( !(USART1->STATR & USART_FLAG_TC));
+			USART1->DATAR = *buf++;
+		}
+#else
+		while( !(USART1->STATR & USART_FLAG_TC));
+ 2c0:	40014737          	lui	a4,0x40014
+WEAK int _write(int fd, const char *buf, int size)
+ 2c4:	86aa                	mv	a3,a0
+	for(int i = 0; i < size; i++){
+ 2c6:	4781                	li	a5,0
+WEAK int _write(int fd, const char *buf, int size)
+ 2c8:	852e                	mv	a0,a1
+		while( !(USART1->STATR & USART_FLAG_TC));
+ 2ca:	80070713          	addi	a4,a4,-2048 # 40013800 <_eusrstack+0x20013000>
+	for(int i = 0; i < size; i++){
+ 2ce:	00a7c363          	blt	a5,a0,2d4 <_write.constprop.0+0x14>
+		USART1->DATAR = *buf++;
+#endif
+	}
+	return size;
+}
+ 2d2:	8082                	ret
+		while( !(USART1->STATR & USART_FLAG_TC));
+ 2d4:	4310                	lw	a2,0(a4)
+ 2d6:	04067613          	andi	a2,a2,64
+ 2da:	de6d                	beqz	a2,2d4 <_write.constprop.0+0x14>
+		USART1->DATAR = *buf++;
+ 2dc:	00f68633          	add	a2,a3,a5
+ 2e0:	00064603          	lbu	a2,0(a2)
+	for(int i = 0; i < size; i++){
+ 2e4:	0785                	addi	a5,a5,1
+		USART1->DATAR = *buf++;
+ 2e6:	c350                	sw	a2,4(a4)
+ 2e8:	b7dd                	j	2ce <_write.constprop.0+0xe>
+
+000002ea <__puts_uart>:
+{
+ 2ea:	1161                	addi	sp,sp,-8
+ 2ec:	c022                	sw	s0,0(sp)
+ 2ee:	c206                	sw	ra,4(sp)
+ 2f0:	842e                	mv	s0,a1
+	_write( 0, s, len );
+ 2f2:	37f9                	jal	2c0 <_write.constprop.0>
+}
+ 2f4:	4092                	lw	ra,4(sp)
+ 2f6:	8522                	mv	a0,s0
+ 2f8:	4402                	lw	s0,0(sp)
+ 2fa:	0121                	addi	sp,sp,8
+ 2fc:	8082                	ret
+
+000002fe <handle_reset>:
+	asm volatile( "\n\
+ 2fe:	20000197          	auipc	gp,0x20000
+ 302:	0fe18193          	addi	gp,gp,254 # 200003fc <__global_pointer$>
+ 306:	20000117          	auipc	sp,0x20000
+ 30a:	4fa10113          	addi	sp,sp,1274 # 20000800 <_eusrstack>
+ 30e:	6509                	lui	a0,0x2
+ 310:	88050513          	addi	a0,a0,-1920 # 1880 <ch32fun.c.8eb0fce0+0x22b>
+ 314:	30051073          	csrw	mstatus,a0
+ 318:	468d                	li	a3,3
+ 31a:	00000517          	auipc	a0,0x0
+ 31e:	ce650513          	addi	a0,a0,-794 # 0 <InterruptVector>
+ 322:	8d55                	or	a0,a0,a3
+ 324:	30551073          	csrw	mtvec,a0
+asm volatile(
+ 328:	c0418513          	addi	a0,gp,-1020 # 20000000 <pattern>
+ 32c:	20000597          	auipc	a1,0x20000
+ 330:	d4858593          	addi	a1,a1,-696 # 20000074 <_ebss>
+ 334:	4601                	li	a2,0
+ 336:	00b55663          	bge	a0,a1,342 <handle_reset+0x44>
+ 33a:	c110                	sw	a2,0(a0)
+ 33c:	0511                	addi	a0,a0,4
+ 33e:	feb54ee3          	blt	a0,a1,33a <handle_reset+0x3c>
+ 342:	00001517          	auipc	a0,0x1
+ 346:	c6650513          	addi	a0,a0,-922 # fa8 <_data_lma>
+ 34a:	c0418593          	addi	a1,gp,-1020 # 20000000 <pattern>
+ 34e:	c0418613          	addi	a2,gp,-1020 # 20000000 <pattern>
+ 352:	00c58863          	beq	a1,a2,362 <handle_reset+0x64>
+ 356:	4114                	lw	a3,0(a0)
+ 358:	c194                	sw	a3,0(a1)
+ 35a:	0511                	addi	a0,a0,4
+ 35c:	0591                	addi	a1,a1,4
+ 35e:	fec59ae3          	bne	a1,a2,352 <handle_reset+0x54>
+	SysTick->CTLR = 1;
+ 362:	e000f7b7          	lui	a5,0xe000f
+ 366:	4705                	li	a4,1
+ 368:	c398                	sw	a4,0(a5)
+asm volatile(
+ 36a:	6785                	lui	a5,0x1
+ 36c:	b2078793          	addi	a5,a5,-1248 # b20 <main>
+ 370:	34179073          	csrw	mepc,a5
+ 374:	30200073          	mret
+
+00000378 <NMI_Handler>:
+	RCC->INTR |= RCC_CSSC;	// clear the clock security int flag
+ 378:	40021737          	lui	a4,0x40021
+ 37c:	471c                	lw	a5,8(a4)
+ 37e:	008006b7          	lui	a3,0x800
+ 382:	8fd5                	or	a5,a5,a3
+ 384:	c71c                	sw	a5,8(a4)
+
+00000386 <ADC1_2_IRQHandler>:
+
+// Return the Machine Exception Program Register (MEPC)
+static inline uint32_t __get_MEPC(void)
+{
+	uint32_t result;
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mepc" : "=r"(result));
+ 386:	34102573          	csrr	a0,mepc
+	PrintHex( __get_MEPC() ); // "addr2line -e debugprintfdemo.elf 0x000007e6" ---> debugprintfdemo.c:45
+ 38a:	2c81                	jal	5da <PrintHex>
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0, mstatus": "=r"(result) );
+ 38c:	30002573          	csrr	a0,mstatus
+	PrintHex( __get_MSTATUS() );
+ 390:	24a9                	jal	5da <PrintHex>
+
+// Return the Machine Trap Value Register (MTVAL)
+static inline uint32_t __get_MTVAL(void)
+{
+	uint32_t result;
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mtval" : "=r" (result) );
+ 392:	34302573          	csrr	a0,mtval
+	PrintHex( __get_MTVAL() );
+ 396:	2491                	jal	5da <PrintHex>
+	__ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mcause": "=r"(result));
+ 398:	34202573          	csrr	a0,mcause
+	PrintHex( __get_MCAUSE() );
+ 39c:	2c3d                	jal	5da <PrintHex>
+	putchar( '\n' );
+ 39e:	4529                	li	a0,10
+ 3a0:	2405                	jal	5c0 <putchar>
+	asm volatile( "1: j 1b" );
+ 3a2:	a001                	j	3a2 <ADC1_2_IRQHandler+0x1c>
+
+000003a4 <strlen>:
+	for (; *s; s++);
+ 3a4:	87aa                	mv	a5,a0
+ 3a6:	0007c703          	lbu	a4,0(a5)
+ 3aa:	e701                	bnez	a4,3b2 <strlen+0xe>
+}
+ 3ac:	40a78533          	sub	a0,a5,a0
+ 3b0:	8082                	ret
+	for (; *s; s++);
+ 3b2:	0785                	addi	a5,a5,1
+ 3b4:	bfcd                	j	3a6 <strlen+0x2>
+
+000003b6 <mini_vpprintf>:
+{
+ 3b6:	fa410113          	addi	sp,sp,-92
+ 3ba:	caa2                	sw	s0,84(sp)
+ 3bc:	c8a6                	sw	s1,80(sp)
+ 3be:	cc86                	sw	ra,88(sp)
+ 3c0:	c02a                	sw	a0,0(sp)
+ 3c2:	c22e                	sw	a1,4(sp)
+ 3c4:	8432                	mv	s0,a2
+ 3c6:	84b6                	mv	s1,a3
+	if(puts == (void*)0) {
+ 3c8:	e509                	bnez	a0,3d2 <mini_vpprintf+0x1c>
+		puts = _puts; buf = (void*)0;
+ 3ca:	1c000793          	li	a5,448
+ 3ce:	c202                	sw	zero,4(sp)
+ 3d0:	c03e                	sw	a5,0(sp)
+	int n = 0;
+ 3d2:	ca02                	sw	zero,20(sp)
+	while ((ch=*(fmt++))) {
+ 3d4:	00044783          	lbu	a5,0(s0)
+ 3d8:	00140713          	addi	a4,s0,1
+ 3dc:	00f10fa3          	sb	a5,31(sp)
+ 3e0:	eb81                	bnez	a5,3f0 <mini_vpprintf+0x3a>
+}
+ 3e2:	40e6                	lw	ra,88(sp)
+ 3e4:	4456                	lw	s0,84(sp)
+ 3e6:	4552                	lw	a0,20(sp)
+ 3e8:	44c6                	lw	s1,80(sp)
+ 3ea:	05c10113          	addi	sp,sp,92
+ 3ee:	8082                	ret
+ 3f0:	c63a                	sw	a4,12(sp)
+		if (ch!='%') {
+ 3f2:	02500693          	li	a3,37
+ 3f6:	02d78063          	beq	a5,a3,416 <mini_vpprintf+0x60>
+			len = puts(&ch, len, buf);
+ 3fa:	4612                	lw	a2,4(sp)
+ 3fc:	4782                	lw	a5,0(sp)
+ 3fe:	4585                	li	a1,1
+ 400:	01f10513          	addi	a0,sp,31
+ 404:	9782                	jalr	a5
+	while ((ch=*(fmt++))) {
+ 406:	4732                	lw	a4,12(sp)
+ 408:	c426                	sw	s1,8(sp)
+ 40a:	843a                	mv	s0,a4
+		n = n + len;
+ 40c:	47d2                	lw	a5,20(sp)
+ 40e:	44a2                	lw	s1,8(sp)
+ 410:	97aa                	add	a5,a5,a0
+ 412:	ca3e                	sw	a5,20(sp)
+ 414:	b7c1                	j	3d4 <mini_vpprintf+0x1e>
+			ch=*(fmt++);
+ 416:	00144783          	lbu	a5,1(s0)
+			if (ch == '0') pad_char = '0';
+ 41a:	03000693          	li	a3,48
+			ch=*(fmt++);
+ 41e:	00240713          	addi	a4,s0,2
+ 422:	00f10fa3          	sb	a5,31(sp)
+			if (ch == '0') pad_char = '0';
+ 426:	c63e                	sw	a5,12(sp)
+ 428:	08d79363          	bne	a5,a3,4ae <mini_vpprintf+0xf8>
+				ch=*(fmt++);
+ 42c:	843a                	mv	s0,a4
+ 42e:	4681                	li	a3,0
+ 430:	4701                	li	a4,0
+			while (ch >= '0' && ch <= '9') {
+ 432:	45a5                	li	a1,9
+ 434:	a819                	j	44a <mini_vpprintf+0x94>
+				pad_to = pad_to * 10 + (ch - '0');
+ 436:	00271793          	slli	a5,a4,0x2
+ 43a:	97ba                	add	a5,a5,a4
+ 43c:	0786                	slli	a5,a5,0x1
+				ch=*(fmt++);
+ 43e:	0405                	addi	s0,s0,1
+				pad_to = pad_to * 10 + (ch - '0');
+ 440:	00f60733          	add	a4,a2,a5
+				ch=*(fmt++);
+ 444:	fff44783          	lbu	a5,-1(s0)
+ 448:	4685                	li	a3,1
+			while (ch >= '0' && ch <= '9') {
+ 44a:	fd078613          	addi	a2,a5,-48
+ 44e:	0ff67513          	zext.b	a0,a2
+ 452:	fea5f2e3          	bgeu	a1,a0,436 <mini_vpprintf+0x80>
+ 456:	c299                	beqz	a3,45c <mini_vpprintf+0xa6>
+ 458:	00f10fa3          	sb	a5,31(sp)
+			if(pad_to > (signed int) sizeof(bf)) {
+ 45c:	c83a                	sw	a4,16(sp)
+ 45e:	46e1                	li	a3,24
+ 460:	00e6d363          	bge	a3,a4,466 <mini_vpprintf+0xb0>
+ 464:	c836                	sw	a3,16(sp)
+			if (ch == 'l') {
+ 466:	06c00613          	li	a2,108
+			char l = 0;
+ 46a:	4681                	li	a3,0
+			if (ch == 'l') {
+ 46c:	00c79863          	bne	a5,a2,47c <mini_vpprintf+0xc6>
+				ch=*(fmt++);
+ 470:	00044783          	lbu	a5,0(s0)
+				l = 1;
+ 474:	4685                	li	a3,1
+				ch=*(fmt++);
+ 476:	0405                	addi	s0,s0,1
+ 478:	00f10fa3          	sb	a5,31(sp)
+			switch (ch) {
+ 47c:	01f14603          	lbu	a2,31(sp)
+ 480:	06400793          	li	a5,100
+ 484:	06f60563          	beq	a2,a5,4ee <mini_vpprintf+0x138>
+ 488:	02c7e763          	bltu	a5,a2,4b6 <mini_vpprintf+0x100>
+ 48c:	05800793          	li	a5,88
+ 490:	0af60063          	beq	a2,a5,530 <mini_vpprintf+0x17a>
+ 494:	06300793          	li	a5,99
+ 498:	0af60d63          	beq	a2,a5,552 <mini_vpprintf+0x19c>
+ 49c:	d239                	beqz	a2,3e2 <mini_vpprintf+0x2c>
+					len = puts(&ch, len, buf);
+ 49e:	4612                	lw	a2,4(sp)
+ 4a0:	4782                	lw	a5,0(sp)
+ 4a2:	4585                	li	a1,1
+ 4a4:	01f10513          	addi	a0,sp,31
+ 4a8:	9782                	jalr	a5
+					break;
+ 4aa:	c426                	sw	s1,8(sp)
+ 4ac:	b785                	j	40c <mini_vpprintf+0x56>
+			char pad_char = ' ';
+ 4ae:	02000693          	li	a3,32
+ 4b2:	c636                	sw	a3,12(sp)
+ 4b4:	bfa5                	j	42c <mini_vpprintf+0x76>
+			switch (ch) {
+ 4b6:	07500793          	li	a5,117
+ 4ba:	02f60a63          	beq	a2,a5,4ee <mini_vpprintf+0x138>
+ 4be:	07800793          	li	a5,120
+ 4c2:	06f60763          	beq	a2,a5,530 <mini_vpprintf+0x17a>
+ 4c6:	07300793          	li	a5,115
+ 4ca:	fcf61ae3          	bne	a2,a5,49e <mini_vpprintf+0xe8>
+					ptr = va_arg(va, char*);
+ 4ce:	00448793          	addi	a5,s1,4
+ 4d2:	4084                	lw	s1,0(s1)
+ 4d4:	cc3a                	sw	a4,24(sp)
+ 4d6:	c43e                	sw	a5,8(sp)
+					len = mini_strlen(ptr);
+ 4d8:	8526                	mv	a0,s1
+ 4da:	35e9                	jal	3a4 <strlen>
+					if (pad_to > 0) {
+ 4dc:	4762                	lw	a4,24(sp)
+					len = mini_strlen(ptr);
+ 4de:	85aa                	mv	a1,a0
+					if (pad_to > 0) {
+ 4e0:	08e05663          	blez	a4,56c <mini_vpprintf+0x1b6>
+						len = mini_pad(ptr, len, pad_char, pad_to, bf);
+ 4e4:	46c2                	lw	a3,16(sp)
+ 4e6:	4632                	lw	a2,12(sp)
+ 4e8:	1838                	addi	a4,sp,56
+ 4ea:	8526                	mv	a0,s1
+ 4ec:	a01d                	j	512 <mini_vpprintf+0x15c>
+						len = mini_itoa(va_arg(va, unsigned long), 10, 0, (ch=='u'), bf2);
+ 4ee:	00448793          	addi	a5,s1,4
+ 4f2:	c43e                	sw	a5,8(sp)
+					if(l) {
+ 4f4:	c695                	beqz	a3,520 <mini_vpprintf+0x16a>
+						len = mini_itoa(va_arg(va, unsigned long), 10, 0, (ch=='u'), bf2);
+ 4f6:	f8b60613          	addi	a2,a2,-117
+ 4fa:	1018                	addi	a4,sp,32
+ 4fc:	00163693          	seqz	a3,a2
+ 500:	4088                	lw	a0,0(s1)
+ 502:	4601                	li	a2,0
+ 504:	45a9                	li	a1,10
+ 506:	39ed                	jal	200 <mini_itoa.part.0>
+					len = mini_pad(bf2, len, pad_char, pad_to, bf);
+ 508:	46c2                	lw	a3,16(sp)
+ 50a:	4632                	lw	a2,12(sp)
+ 50c:	1838                	addi	a4,sp,56
+ 50e:	85aa                	mv	a1,a0
+					len = mini_pad(bf2, len, pad_char, pad_to, bf);
+ 510:	1008                	addi	a0,sp,32
+ 512:	3115                	jal	136 <mini_pad>
+					len = puts(bf, len, buf);
+ 514:	4612                	lw	a2,4(sp)
+					len = mini_pad(bf2, len, pad_char, pad_to, bf);
+ 516:	85aa                	mv	a1,a0
+					len = puts(bf, len, buf);
+ 518:	1828                	addi	a0,sp,56
+ 51a:	4782                	lw	a5,0(sp)
+ 51c:	9782                	jalr	a5
+					break;
+ 51e:	b5fd                	j	40c <mini_vpprintf+0x56>
+						if(ch == 'u') {
+ 520:	07500793          	li	a5,117
+ 524:	1018                	addi	a4,sp,32
+ 526:	4685                	li	a3,1
+ 528:	fcf60ce3          	beq	a2,a5,500 <mini_vpprintf+0x14a>
+	if (radix > 16)
+ 52c:	4681                	li	a3,0
+ 52e:	bfc9                	j	500 <mini_vpprintf+0x14a>
+					if(l) {
+ 530:	4088                	lw	a0,0(s1)
+						len = mini_itoa(va_arg(va, unsigned long), 16, (ch=='X'), 1, bf2);
+ 532:	fa860613          	addi	a2,a2,-88
+						len = mini_itoa(va_arg(va, unsigned long), 10, 0, (ch=='u'), bf2);
+ 536:	00448793          	addi	a5,s1,4
+ 53a:	1018                	addi	a4,sp,32
+ 53c:	4685                	li	a3,1
+ 53e:	00163613          	seqz	a2,a2
+ 542:	45c1                	li	a1,16
+ 544:	c43e                	sw	a5,8(sp)
+	if (radix > 16)
+ 546:	396d                	jal	200 <mini_itoa.part.0>
+					len = mini_pad(bf2, len, pad_char, pad_to, bf);
+ 548:	46c2                	lw	a3,16(sp)
+ 54a:	4632                	lw	a2,12(sp)
+ 54c:	85aa                	mv	a1,a0
+ 54e:	1838                	addi	a4,sp,56
+ 550:	b7c1                	j	510 <mini_vpprintf+0x15a>
+					ch = (char)(va_arg(va, int));
+ 552:	00448793          	addi	a5,s1,4
+ 556:	c43e                	sw	a5,8(sp)
+ 558:	409c                	lw	a5,0(s1)
+					len = mini_pad(&ch, 1, pad_char, pad_to, bf);
+ 55a:	46c2                	lw	a3,16(sp)
+ 55c:	4632                	lw	a2,12(sp)
+					ch = (char)(va_arg(va, int));
+ 55e:	00f10fa3          	sb	a5,31(sp)
+					len = mini_pad(&ch, 1, pad_char, pad_to, bf);
+ 562:	1838                	addi	a4,sp,56
+ 564:	4585                	li	a1,1
+ 566:	01f10513          	addi	a0,sp,31
+ 56a:	b765                	j	512 <mini_vpprintf+0x15c>
+						len = puts(ptr, len, buf);
+ 56c:	4612                	lw	a2,4(sp)
+ 56e:	8526                	mv	a0,s1
+ 570:	b76d                	j	51a <mini_vpprintf+0x164>
+
+00000572 <printf>:
+{
+ 572:	1111                	addi	sp,sp,-28
+ 574:	c632                	sw	a2,12(sp)
+	int ret_status = mini_vpprintf(__puts_uart, 0, format, args);
+ 576:	862a                	mv	a2,a0
+{
+ 578:	c42e                	sw	a1,8(sp)
+ 57a:	c836                	sw	a3,16(sp)
+	int ret_status = mini_vpprintf(__puts_uart, 0, format, args);
+ 57c:	4581                	li	a1,0
+	va_start( args, format );
+ 57e:	0034                	addi	a3,sp,8
+	int ret_status = mini_vpprintf(__puts_uart, 0, format, args);
+ 580:	2ea00513          	li	a0,746
+{
+ 584:	c206                	sw	ra,4(sp)
+ 586:	ca3a                	sw	a4,20(sp)
+ 588:	cc3e                	sw	a5,24(sp)
+	va_start( args, format );
+ 58a:	c036                	sw	a3,0(sp)
+	int ret_status = mini_vpprintf(__puts_uart, 0, format, args);
+ 58c:	352d                	jal	3b6 <mini_vpprintf>
+}
+ 58e:	4092                	lw	ra,4(sp)
+ 590:	0171                	addi	sp,sp,28
+ 592:	8082                	ret
+
+00000594 <puts>:
+{
+ 594:	1151                	addi	sp,sp,-12
+ 596:	c406                	sw	ra,8(sp)
+ 598:	c222                	sw	s0,4(sp)
+ 59a:	c026                	sw	s1,0(sp)
+ 59c:	84aa                	mv	s1,a0
+	int sl = strlen( s );
+ 59e:	3519                	jal	3a4 <strlen>
+ 5a0:	842a                	mv	s0,a0
+	_write(0, s, sl );
+ 5a2:	85aa                	mv	a1,a0
+ 5a4:	8526                	mv	a0,s1
+ 5a6:	3b29                	jal	2c0 <_write.constprop.0>
+	_write(0, "\n", 1 );
+ 5a8:	6505                	lui	a0,0x1
+ 5aa:	4585                	li	a1,1
+ 5ac:	cac50513          	addi	a0,a0,-852 # cac <main+0x18c>
+ 5b0:	3b01                	jal	2c0 <_write.constprop.0>
+}
+ 5b2:	40a2                	lw	ra,8(sp)
+ 5b4:	00140513          	addi	a0,s0,1
+ 5b8:	4412                	lw	s0,4(sp)
+ 5ba:	4482                	lw	s1,0(sp)
+ 5bc:	0131                	addi	sp,sp,12
+ 5be:	8082                	ret
+
+000005c0 <putchar>:
+	else {
+		while( !(USART1->STATR & USART_FLAG_TC));
+		USART1->DATAR = (const char)c;
+	}
+#else
+	while( !(USART1->STATR & USART_FLAG_TC));
+ 5c0:	400147b7          	lui	a5,0x40014
+ 5c4:	80078793          	addi	a5,a5,-2048 # 40013800 <_eusrstack+0x20013000>
+ 5c8:	4398                	lw	a4,0(a5)
+ 5ca:	04077713          	andi	a4,a4,64
+ 5ce:	df6d                	beqz	a4,5c8 <putchar+0x8>
+	USART1->DATAR = (const char)c;
+ 5d0:	0ff57513          	zext.b	a0,a0
+ 5d4:	c3c8                	sw	a0,4(a5)
+#endif
+	return 1;
+}
+ 5d6:	4505                	li	a0,1
+ 5d8:	8082                	ret
+
+000005da <PrintHex>:
+{
+ 5da:	1151                	addi	sp,sp,-12
+ 5dc:	c222                	sw	s0,4(sp)
+ 5de:	842a                	mv	s0,a0
+	putchar( ' ' );
+ 5e0:	02000513          	li	a0,32
+{
+ 5e4:	c406                	sw	ra,8(sp)
+ 5e6:	c026                	sw	s1,0(sp)
+	putchar( ' ' );
+ 5e8:	3fe1                	jal	5c0 <putchar>
+	putchar( '0' );
+ 5ea:	03000513          	li	a0,48
+ 5ee:	3fc9                	jal	5c0 <putchar>
+	putchar( 'x' );
+ 5f0:	07800513          	li	a0,120
+ 5f4:	37f1                	jal	5c0 <putchar>
+	for( shift = 28; shift >= 0; shift -= 4 )
+ 5f6:	44f1                	li	s1,28
+		int s = (n>>shift) & 0xf;
+ 5f8:	00945533          	srl	a0,s0,s1
+ 5fc:	893d                	andi	a0,a0,15
+		s += ( s < 10 ) ? '0' : ('a' - 10);
+ 5fe:	47a5                	li	a5,9
+ 600:	00a7b7b3          	sltu	a5,a5,a0
+ 604:	40f007b3          	neg	a5,a5
+ 608:	0277f793          	andi	a5,a5,39
+ 60c:	03078793          	addi	a5,a5,48
+		putchar( s );
+ 610:	953e                	add	a0,a0,a5
+ 612:	377d                	jal	5c0 <putchar>
+	for( shift = 28; shift >= 0; shift -= 4 )
+ 614:	14f1                	addi	s1,s1,-4
+ 616:	57f1                	li	a5,-4
+ 618:	fef490e3          	bne	s1,a5,5f8 <PrintHex+0x1e>
+}
+ 61c:	40a2                	lw	ra,8(sp)
+ 61e:	4412                	lw	s0,4(sp)
+ 620:	4482                	lw	s1,0(sp)
+ 622:	0131                	addi	sp,sp,12
+ 624:	8082                	ret
+
+00000626 <SystemInit>:
+//#define BASE_CTLR	(((FUNCONF_HSITRIM) << 3) | HSEBYP | RCC_CSS)	// disable HSI in HSE modes
+
+	// Flash latency settings.
+#if defined(CH32V003)
+	#if FUNCONF_SYSTEM_CORE_CLOCK > 25000000
+		FLASH->ACTLR = FLASH_ACTLR_LATENCY_1;               // +1 Cycle Latency
+ 626:	400227b7          	lui	a5,0x40022
+ 62a:	4705                	li	a4,1
+ 62c:	c398                	sw	a4,0(a5)
+#elif defined(FUNCONF_USE_HSI) && FUNCONF_USE_HSI
+	#if defined(CH32V30x) || defined(CH32V20x) || defined(CH32L103) || defined(CH32V10x)
+		EXTEN->EXTEN_CTR |= EXTEN_PLL_HSI_PRE;
+	#endif
+	#if defined(FUNCONF_USE_PLL) && FUNCONF_USE_PLL
+		RCC->CFGR0 = BASE_CFGR0;
+ 62e:	400217b7          	lui	a5,0x40021
+		RCC->CTLR  = BASE_CTLR | RCC_HSION | RCC_PLLON; 			// Use HSI, enable PLL.
+ 632:	01080737          	lui	a4,0x1080
+		RCC->CFGR0 = BASE_CFGR0;
+ 636:	0007a223          	sw	zero,4(a5) # 40021004 <_eusrstack+0x20020804>
+		RCC->CTLR  = BASE_CTLR | RCC_HSION | RCC_PLLON; 			// Use HSI, enable PLL.
+ 63a:	08170713          	addi	a4,a4,129 # 1080081 <ws2812_6led_safe.c.75633164+0x107d934>
+ 63e:	c398                	sw	a4,0(a5)
+		FLASH->ACTLR = FLASH_ACTLR_LATENCY_0;
+	#endif
+#endif
+
+#ifndef CH5xx
+	RCC->INTR  = 0x009F0000;                               // Clear PLL, CSSC, HSE, HSI and LSI ready flags.
+ 640:	009f0737          	lui	a4,0x9f0
+ 644:	c798                	sw	a4,8(a5)
+#endif
+
+#if defined(FUNCONF_USE_PLL) && FUNCONF_USE_PLL && !defined(CH5xx)
+	while((RCC->CTLR & RCC_PLLRDY) == 0) {};                       	// Wait till PLL is ready
+ 646:	4398                	lw	a4,0(a5)
+ 648:	00671693          	slli	a3,a4,0x6
+ 64c:	fe06dde3          	bgez	a3,646 <SystemInit+0x20>
+	#if defined(CH32H41x)
+		RCC->PLLCFGR |= RCC_SYSPLL_GATE;
+	#endif
+	uint32_t tmp32 = RCC->CFGR0 & ~(0x03);							// clr the SW
+ 650:	43d8                	lw	a4,4(a5)
+	RCC->CFGR0 = tmp32 | RCC_SW_PLL;                       			// Select PLL as system clock source
+	while ((RCC->CFGR0 & (uint32_t)RCC_SWS) != (uint32_t)0x08); 	// Wait till PLL is used as system clock source
+ 652:	4621                	li	a2,8
+	uint32_t tmp32 = RCC->CFGR0 & ~(0x03);							// clr the SW
+ 654:	9b71                	andi	a4,a4,-4
+	RCC->CFGR0 = tmp32 | RCC_SW_PLL;                       			// Select PLL as system clock source
+ 656:	00276713          	ori	a4,a4,2
+ 65a:	c3d8                	sw	a4,4(a5)
+	while ((RCC->CFGR0 & (uint32_t)RCC_SWS) != (uint32_t)0x08); 	// Wait till PLL is used as system clock source
+ 65c:	400217b7          	lui	a5,0x40021
+ 660:	43d8                	lw	a4,4(a5)
+ 662:	8b31                	andi	a4,a4,12
+ 664:	fec71ee3          	bne	a4,a2,660 <SystemInit+0x3a>
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOD | RCC_APB2Periph_USART1;
+ 668:	4f98                	lw	a4,24(a5)
+ 66a:	6691                	lui	a3,0x4
+ 66c:	02068693          	addi	a3,a3,32 # 4020 <ws2812_6led_safe.c.75633164+0x18d3>
+ 670:	8f55                	or	a4,a4,a3
+ 672:	cf98                	sw	a4,24(a5)
+	GPIOD->CFGLR &= ~(0xf<<(4*5));
+ 674:	400117b7          	lui	a5,0x40011
+ 678:	40078793          	addi	a5,a5,1024 # 40011400 <_eusrstack+0x20010c00>
+ 67c:	4398                	lw	a4,0(a5)
+ 67e:	ff1006b7          	lui	a3,0xff100
+ 682:	16fd                	addi	a3,a3,-1 # ff0fffff <_eusrstack+0xdf0ff7ff>
+ 684:	8f75                	and	a4,a4,a3
+ 686:	c398                	sw	a4,0(a5)
+	GPIOD->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_PP_AF)<<(4*5);
+ 688:	4398                	lw	a4,0(a5)
+ 68a:	009006b7          	lui	a3,0x900
+ 68e:	8f55                	or	a4,a4,a3
+ 690:	c398                	sw	a4,0(a5)
+	USART1->CTLR1 = USART_WordLength_8b | USART_Parity_No | USART_Mode_Tx;
+ 692:	400147b7          	lui	a5,0x40014
+ 696:	80078793          	addi	a5,a5,-2048 # 40013800 <_eusrstack+0x20013000>
+ 69a:	c7d0                	sw	a2,12(a5)
+	USART1->CTLR2 = USART_StopBits_1;
+ 69c:	0007a823          	sw	zero,16(a5)
+	USART1->CTLR3 = USART_HardwareFlowControl_None;
+ 6a0:	0007aa23          	sw	zero,20(a5)
+	USART1->BRR = uartBRR;
+ 6a4:	1a100713          	li	a4,417
+ 6a8:	c798                	sw	a4,8(a5)
+	USART1->CTLR1 |= CTLR1_UE_Set;
+ 6aa:	47d8                	lw	a4,12(a5)
+ 6ac:	6689                	lui	a3,0x2
+ 6ae:	8f55                	or	a4,a4,a3
+ 6b0:	c7d8                	sw	a4,12(a5)
+	SetupDebugPrintf();
+#endif
+#if defined(FUNCONF_SUPPORT_CONSTRUCTORS) && FUNCONF_SUPPORT_CONSTRUCTORS
+	CallConstructors();
+#endif
+}
+ 6b2:	8082                	ret
+
+000006b4 <EHSVtoHEX>:
+// To stop warnings about unused functions.
+static uint32_t EHSVtoHEX( uint8_t hue, uint8_t sat, uint8_t val ) __attribute__((used));
+static uint32_t TweenHexColors( uint32_t hexa, uint32_t hexb, int tween ) __attribute__((used));
+
+static uint32_t EHSVtoHEX( uint8_t hue, uint8_t sat, uint8_t val )
+{
+ 6b4:	1111                	addi	sp,sp,-28
+	#define SIXTH4 171
+	#define SIXTH5 213
+
+	uint16_t or = 0, og = 0, ob = 0;
+
+	hue -= SIXTH1; //Off by 60 degrees.
+ 6b6:	fd550513          	addi	a0,a0,-43
+{
+ 6ba:	ca22                	sw	s0,20(sp)
+ 6bc:	cc06                	sw	ra,24(sp)
+ 6be:	c826                	sw	s1,16(sp)
+ 6c0:	c032                	sw	a2,0(sp)
+	hue -= SIXTH1; //Off by 60 degrees.
+ 6c2:	0ff57793          	zext.b	a5,a0
+
+	//TODO: There are colors that overlap here, consider 
+	//tweaking this to make the best use of the colorspace.
+
+	if( hue < SIXTH1 ) //Ok: Yellow->Red.
+ 6c6:	02a00713          	li	a4,42
+{
+ 6ca:	842e                	mv	s0,a1
+	if( hue < SIXTH1 ) //Ok: Yellow->Red.
+ 6cc:	0af76463          	bltu	a4,a5,774 <EHSVtoHEX+0xc0>
+	{
+		or = 255;
+		og = 255 - ((uint16_t)hue * 255) / (SIXTH1);
+ 6d0:	00879513          	slli	a0,a5,0x8
+ 6d4:	fd500593          	li	a1,-43
+ 6d8:	8d1d                	sub	a0,a0,a5
+ 6da:	3af9                	jal	b8 <__divsi3>
+ 6dc:	0ff50713          	addi	a4,a0,255
+ 6e0:	0742                	slli	a4,a4,0x10
+ 6e2:	8341                	srli	a4,a4,0x10
+	uint16_t or = 0, og = 0, ob = 0;
+ 6e4:	4481                	li	s1,0
+	}
+	else if( hue < SIXTH2 ) //Ok: Red->Purple
+	{
+		or = 255;
+ 6e6:	0ff00513          	li	a0,255
+	if( rs > 128 ) rs++;
+
+	//or, og, ob range from 0...255 now.
+	//Need to apply saturation and value.
+
+	or = (or * val)>>8;
+ 6ea:	4582                	lw	a1,0(sp)
+	if( rs > 128 ) rs++;
+ 6ec:	08000693          	li	a3,128
+ 6f0:	0086b6b3          	sltu	a3,a3,s0
+ 6f4:	9436                	add	s0,s0,a3
+ 6f6:	c43a                	sw	a4,8(sp)
+	or = (or * val)>>8;
+ 6f8:	3265                	jal	a0 <__mulsi3>
+	og = (og * val)>>8;
+ 6fa:	4722                	lw	a4,8(sp)
+ 6fc:	4582                	lw	a1,0(sp)
+	or = (or * val)>>8;
+ 6fe:	40855793          	srai	a5,a0,0x8
+	og = (og * val)>>8;
+ 702:	853a                	mv	a0,a4
+	or = (or * val)>>8;
+ 704:	c23e                	sw	a5,4(sp)
+	og = (og * val)>>8;
+ 706:	3a69                	jal	a0 <__mulsi3>
+	ob = (ob * val)>>8;
+ 708:	4582                	lw	a1,0(sp)
+	og = (og * val)>>8;
+ 70a:	40855793          	srai	a5,a0,0x8
+	ob = (ob * val)>>8;
+ 70e:	8526                	mv	a0,s1
+	og = (og * val)>>8;
+ 710:	c43e                	sw	a5,8(sp)
+	ob = (ob * val)>>8;
+ 712:	3279                	jal	a0 <__mulsi3>
+
+	//OR..OB == 0..65025
+	or = or * rs + 255 * (256-rs);
+ 714:	4592                	lw	a1,4(sp)
+	ob = (ob * val)>>8;
+ 716:	40855793          	srai	a5,a0,0x8
+	or = or * rs + 255 * (256-rs);
+ 71a:	8522                	mv	a0,s0
+	ob = (ob * val)>>8;
+ 71c:	c03e                	sw	a5,0(sp)
+	or = or * rs + 255 * (256-rs);
+ 71e:	3249                	jal	a0 <__mulsi3>
+ 720:	10000793          	li	a5,256
+ 724:	8f81                	sub	a5,a5,s0
+ 726:	00879693          	slli	a3,a5,0x8
+ 72a:	8e9d                	sub	a3,a3,a5
+ 72c:	01069493          	slli	s1,a3,0x10
+ 730:	80c1                	srli	s1,s1,0x10
+	og = og * rs + 255 * (256-rs);
+ 732:	45a2                	lw	a1,8(sp)
+	or = or * rs + 255 * (256-rs);
+ 734:	00950733          	add	a4,a0,s1
+ 738:	0742                	slli	a4,a4,0x10
+ 73a:	8341                	srli	a4,a4,0x10
+	og = og * rs + 255 * (256-rs);
+ 73c:	8522                	mv	a0,s0
+	or = or * rs + 255 * (256-rs);
+ 73e:	c63a                	sw	a4,12(sp)
+	og = og * rs + 255 * (256-rs);
+ 740:	3285                	jal	a0 <__mulsi3>
+	ob = ob * rs + 255 * (256-rs);
+ 742:	4582                	lw	a1,0(sp)
+	og = og * rs + 255 * (256-rs);
+ 744:	009507b3          	add	a5,a0,s1
+ 748:	07c2                	slli	a5,a5,0x10
+ 74a:	83c1                	srli	a5,a5,0x10
+	ob = ob * rs + 255 * (256-rs);
+ 74c:	8522                	mv	a0,s0
+	og = og * rs + 255 * (256-rs);
+ 74e:	c23e                	sw	a5,4(sp)
+	ob = ob * rs + 255 * (256-rs);
+ 750:	3a81                	jal	a0 <__mulsi3>
+
+	or >>= 8;
+	og >>= 8;
+	ob >>= 8;
+
+	return or | (og<<8) | ((uint32_t)ob<<16);
+ 752:	4792                	lw	a5,4(sp)
+ 754:	4732                	lw	a4,12(sp)
+	ob = ob * rs + 255 * (256-rs);
+ 756:	9526                	add	a0,a0,s1
+ 758:	0542                	slli	a0,a0,0x10
+}
+ 75a:	40e2                	lw	ra,24(sp)
+ 75c:	4452                	lw	s0,20(sp)
+	ob = ob * rs + 255 * (256-rs);
+ 75e:	8141                	srli	a0,a0,0x10
+	return or | (og<<8) | ((uint32_t)ob<<16);
+ 760:	83a1                	srli	a5,a5,0x8
+ 762:	07a2                	slli	a5,a5,0x8
+ 764:	8321                	srli	a4,a4,0x8
+ 766:	8121                	srli	a0,a0,0x8
+ 768:	8fd9                	or	a5,a5,a4
+ 76a:	0542                	slli	a0,a0,0x10
+}
+ 76c:	44c2                	lw	s1,16(sp)
+ 76e:	8d5d                	or	a0,a0,a5
+ 770:	0171                	addi	sp,sp,28
+ 772:	8082                	ret
+	else if( hue < SIXTH2 ) //Ok: Red->Purple
+ 774:	05400713          	li	a4,84
+ 778:	00f76f63          	bltu	a4,a5,796 <EHSVtoHEX+0xe2>
+		ob = (uint16_t)hue*255 / SIXTH1 - 255;
+ 77c:	00879513          	slli	a0,a5,0x8
+ 780:	8d1d                	sub	a0,a0,a5
+ 782:	02b00593          	li	a1,43
+ 786:	3a0d                	jal	b8 <__divsi3>
+ 788:	f0150793          	addi	a5,a0,-255
+ 78c:	01079493          	slli	s1,a5,0x10
+ 790:	80c1                	srli	s1,s1,0x10
+	uint16_t or = 0, og = 0, ob = 0;
+ 792:	4701                	li	a4,0
+ 794:	bf89                	j	6e6 <EHSVtoHEX+0x32>
+	else if( hue < SIXTH3 )  //Ok: Purple->Blue
+ 796:	01879713          	slli	a4,a5,0x18
+ 79a:	8761                	srai	a4,a4,0x18
+ 79c:	02074263          	bltz	a4,7c0 <EHSVtoHEX+0x10c>
+		or = ((SIXTH3-hue) * 255) / (SIXTH1);
+ 7a0:	08000513          	li	a0,128
+ 7a4:	40f507b3          	sub	a5,a0,a5
+ 7a8:	00879513          	slli	a0,a5,0x8
+ 7ac:	02b00593          	li	a1,43
+ 7b0:	8d1d                	sub	a0,a0,a5
+ 7b2:	3219                	jal	b8 <__divsi3>
+ 7b4:	0542                	slli	a0,a0,0x10
+ 7b6:	8141                	srli	a0,a0,0x10
+		ob = 255;
+ 7b8:	0ff00493          	li	s1,255
+	uint16_t or = 0, og = 0, ob = 0;
+ 7bc:	4701                	li	a4,0
+ 7be:	b735                	j	6ea <EHSVtoHEX+0x36>
+	else if( hue < SIXTH4 ) //Ok: Blue->Cyan
+ 7c0:	0aa00713          	li	a4,170
+ 7c4:	02f76163          	bltu	a4,a5,7e6 <EHSVtoHEX+0x132>
+		og = (hue - SIXTH3)*255 / SIXTH1;
+ 7c8:	f8078793          	addi	a5,a5,-128
+ 7cc:	00879513          	slli	a0,a5,0x8
+ 7d0:	02b00593          	li	a1,43
+ 7d4:	8d1d                	sub	a0,a0,a5
+ 7d6:	30cd                	jal	b8 <__divsi3>
+ 7d8:	01051713          	slli	a4,a0,0x10
+ 7dc:	8341                	srli	a4,a4,0x10
+		ob = 255;
+ 7de:	0ff00493          	li	s1,255
+	uint16_t or = 0, og = 0, ob = 0;
+ 7e2:	4501                	li	a0,0
+ 7e4:	b719                	j	6ea <EHSVtoHEX+0x36>
+	else if( hue < SIXTH5 ) //Ok: Cyan->Green.
+ 7e6:	0d400713          	li	a4,212
+ 7ea:	02f76363          	bltu	a4,a5,810 <EHSVtoHEX+0x15c>
+		ob = ((SIXTH5-hue)*255) / SIXTH1;
+ 7ee:	0d500513          	li	a0,213
+ 7f2:	40f507b3          	sub	a5,a0,a5
+ 7f6:	00879513          	slli	a0,a5,0x8
+ 7fa:	02b00593          	li	a1,43
+ 7fe:	8d1d                	sub	a0,a0,a5
+ 800:	8b9ff0ef          	jal	b8 <__divsi3>
+ 804:	01051493          	slli	s1,a0,0x10
+ 808:	80c1                	srli	s1,s1,0x10
+		og = 255;
+ 80a:	0ff00713          	li	a4,255
+ 80e:	bfd1                	j	7e2 <EHSVtoHEX+0x12e>
+		or = (hue - SIXTH5) * 255 / SIXTH1;
+ 810:	f2b78793          	addi	a5,a5,-213
+ 814:	00879513          	slli	a0,a5,0x8
+ 818:	02b00593          	li	a1,43
+ 81c:	8d1d                	sub	a0,a0,a5
+ 81e:	89bff0ef          	jal	b8 <__divsi3>
+ 822:	0542                	slli	a0,a0,0x10
+ 824:	8141                	srli	a0,a0,0x10
+	uint16_t or = 0, og = 0, ob = 0;
+ 826:	4481                	li	s1,0
+		og = 255;
+ 828:	0ff00713          	li	a4,255
+ 82c:	bd7d                	j	6ea <EHSVtoHEX+0x36>
+
+0000082e <hsv_dim>:
+	b = scale8(b);
+	return (uint32_t)r | ((uint32_t)g << 8) | ((uint32_t)b << 16);
+}
+
+static inline uint32_t hsv_dim(uint8_t h, uint8_t v)
+{
+ 82e:	1151                	addi	sp,sp,-12
+ 830:	862e                	mv	a2,a1
+	return scale_color(EHSVtoHEX(h, 255, v));
+ 832:	0ff00593          	li	a1,255
+{
+ 836:	c406                	sw	ra,8(sp)
+ 838:	c222                	sw	s0,4(sp)
+ 83a:	c026                	sw	s1,0(sp)
+	return scale_color(EHSVtoHEX(h, 255, v));
+ 83c:	3da5                	jal	6b4 <EHSVtoHEX>
+ 83e:	842a                	mv	s0,a0
+	uint8_t b = (uint8_t)((c >> 16) & 0xffu);
+ 840:	8141                	srli	a0,a0,0x10
+	return (uint8_t)(((uint16_t)v * (uint16_t)MAX_BRIGHTNESS + 127u) / 255u);
+ 842:	0516                	slli	a0,a0,0x5
+ 844:	0ff00593          	li	a1,255
+ 848:	07f50513          	addi	a0,a0,127
+ 84c:	875ff0ef          	jal	c0 <__hidden___udivsi3>
+	return (uint32_t)r | ((uint32_t)g << 8) | ((uint32_t)b << 16);
+ 850:	01051493          	slli	s1,a0,0x10
+	return (uint8_t)(((uint16_t)v * (uint16_t)MAX_BRIGHTNESS + 127u) / 255u);
+ 854:	0ff47513          	zext.b	a0,s0
+ 858:	0516                	slli	a0,a0,0x5
+ 85a:	0ff00593          	li	a1,255
+ 85e:	07f50513          	addi	a0,a0,127
+ 862:	85fff0ef          	jal	c0 <__hidden___udivsi3>
+	return (uint32_t)r | ((uint32_t)g << 8) | ((uint32_t)b << 16);
+ 866:	8cc9                	or	s1,s1,a0
+	uint8_t g = (uint8_t)((c >> 8) & 0xffu);
+ 868:	00845513          	srli	a0,s0,0x8
+	return (uint8_t)(((uint16_t)v * (uint16_t)MAX_BRIGHTNESS + 127u) / 255u);
+ 86c:	0ff57513          	zext.b	a0,a0
+ 870:	0516                	slli	a0,a0,0x5
+ 872:	0ff00593          	li	a1,255
+ 876:	07f50513          	addi	a0,a0,127
+ 87a:	847ff0ef          	jal	c0 <__hidden___udivsi3>
+}
+ 87e:	40a2                	lw	ra,8(sp)
+ 880:	4412                	lw	s0,4(sp)
+	return (uint32_t)r | ((uint32_t)g << 8) | ((uint32_t)b << 16);
+ 882:	0522                	slli	a0,a0,0x8
+}
+ 884:	8d45                	or	a0,a0,s1
+ 886:	4482                	lw	s1,0(sp)
+ 888:	0131                	addi	sp,sp,12
+ 88a:	8082                	ret
+
+0000088c <WS2812FillBuffSec>:
+		0b1110100010001000, 0b1110100010001110, 0b1110100011101000, 0b1110100011101110,
+		0b1110111010001000, 0b1110111010001110, 0b1110111011101000, 0b1110111011101110, };
+#endif
+
+	int i;
+	uint16_t * end = ptr + numhalfwords;
+ 88c:	0586                	slli	a1,a1,0x1
+{
+ 88e:	1101                	addi	sp,sp,-32
+	uint16_t * end = ptr + numhalfwords;
+ 890:	00b507b3          	add	a5,a0,a1
+ 894:	c03e                	sw	a5,0(sp)
+	int ledcount = WS2812LEDs;
+ 896:	c141a783          	lw	a5,-1004(gp) # 20000010 <WS2812LEDs>
+{
+ 89a:	cc22                	sw	s0,24(sp)
+ 89c:	ce06                	sw	ra,28(sp)
+	int ledcount = WS2812LEDs;
+ 89e:	c23e                	sw	a5,4(sp)
+	int place = WS2812LEDPlace;
+ 8a0:	c101a683          	lw	a3,-1008(gp) # 2000000c <WS2812LEDPlace>
+{
+ 8a4:	ca26                	sw	s1,20(sp)
+ 8a6:	842a                	mv	s0,a0
+ 8a8:	c632                	sw	a2,12(sp)
+		ptr += 8;
+		place++;
+	}
+
+#else
+	while( place < 0 && ptr != end )
+ 8aa:	0406cd63          	bltz	a3,904 <WS2812FillBuffSec+0x78>
+	return d; // 0,1,2 by distance from nearest end
+}
+
+uint32_t WS2812BLEDCallback(int ledno)
+{
+	if (frame < 3u)
+ 8ae:	4489                	li	s1,2
+		(*ptr++) = 0;
+		place++;
+	}
+#endif
+
+	while( ptr != end )
+ 8b0:	4782                	lw	a5,0(sp)
+ 8b2:	04f40c63          	beq	s0,a5,90a <WS2812FillBuffSec+0x7e>
+	{
+		if( place >= ledcount )
+ 8b6:	4792                	lw	a5,4(sp)
+ 8b8:	06f6c063          	blt	a3,a5,918 <WS2812FillBuffSec+0x8c>
+		{
+			// Optionally, leave line high.
+			while( ptr != end )
+ 8bc:	4782                	lw	a5,0(sp)
+				(*ptr++) = 0;//0xffff;
+ 8be:	0409                	addi	s0,s0,2
+ 8c0:	fe041f23          	sh	zero,-2(s0)
+			while( ptr != end )
+ 8c4:	fe879ce3          	bne	a5,s0,8bc <WS2812FillBuffSec+0x30>
+
+			// Only safe to do this when we're on the second leg.
+			if( tce )
+ 8c8:	47b2                	lw	a5,12(sp)
+ 8ca:	c3a1                	beqz	a5,90a <WS2812FillBuffSec+0x7e>
+			{
+				if( place == ledcount )
+ 8cc:	4792                	lw	a5,4(sp)
+ 8ce:	00f69a63          	bne	a3,a5,8e2 <WS2812FillBuffSec+0x56>
+				{
+					// Take the DMA out of circular mode and let it expire.
+#ifdef CH5xx
+					R8_SPI0_INTER_EN &= ~RB_SPI_IE_DMA_END;  // Disable DMA end interrupt
+#else
+					DMA1_Channel3->CFGR &= ~DMA_Mode_Circular;
+ 8d2:	400207b7          	lui	a5,0x40020
+ 8d6:	5b98                	lw	a4,48(a5)
+ 8d8:	fdf77713          	andi	a4,a4,-33
+ 8dc:	db98                	sw	a4,48(a5)
+#endif
+					WS2812BLEDInUse = 0;
+ 8de:	c001a623          	sw	zero,-1012(gp) # 20000008 <WS2812BLEDInUse>
+				}
+				place++;
+ 8e2:	0685                	addi	a3,a3,1 # 2001 <ch32fun.c.8eb0fce0+0x9ac>
+ 8e4:	a01d                	j	90a <WS2812FillBuffSec+0x7e>
+		(*ptr++) = 0;
+ 8e6:	00041023          	sh	zero,0(s0)
+		(*ptr++) = 0;
+ 8ea:	00041123          	sh	zero,2(s0)
+		(*ptr++) = 0;
+ 8ee:	00041223          	sh	zero,4(s0)
+		(*ptr++) = 0;
+ 8f2:	00041323          	sh	zero,6(s0)
+		(*ptr++) = 0;
+ 8f6:	00041423          	sh	zero,8(s0)
+		place++;
+ 8fa:	0685                	addi	a3,a3,1
+		(*ptr++) = 0;
+ 8fc:	0431                	addi	s0,s0,12
+ 8fe:	fe041f23          	sh	zero,-2(s0)
+		place++;
+ 902:	b765                	j	8aa <WS2812FillBuffSec+0x1e>
+	while( place < 0 && ptr != end )
+ 904:	4782                	lw	a5,0(sp)
+ 906:	fef410e3          	bne	s0,a5,8e6 <WS2812FillBuffSec+0x5a>
+		i += 6;
+#endif
+
+	}
+	WS2812LEDPlace = place;
+}
+ 90a:	40f2                	lw	ra,28(sp)
+ 90c:	4462                	lw	s0,24(sp)
+	WS2812LEDPlace = place;
+ 90e:	c0d1a823          	sw	a3,-1008(gp) # 2000000c <WS2812LEDPlace>
+}
+ 912:	44d2                	lw	s1,20(sp)
+ 914:	6105                	addi	sp,sp,32
+ 916:	8082                	ret
+		uint32_t ledval24bit = WS2812BLEDCallback( place++ );
+ 918:	00168793          	addi	a5,a3,1
+ 91c:	c43e                	sw	a5,8(sp)
+ 91e:	c081a703          	lw	a4,-1016(gp) # 20000004 <frame>
+	{
+		(void)ledno;
+		return 0;
+ 922:	4501                	li	a0,0
+	if (frame < 3u)
+ 924:	04e4f363          	bgeu	s1,a4,96a <WS2812FillBuffSec+0xde>
+	}
+
+	uint32_t f = frame;
+ 928:	c081a503          	lw	a0,-1016(gp) # 20000004 <frame>
+	if (d > (NR_LEDS - 1 - d)) d = NR_LEDS - 1 - d;
+ 92c:	00168713          	addi	a4,a3,1
+ 930:	4799                	li	a5,6
+ 932:	40e78733          	sub	a4,a5,a4
+ 936:	00e6d363          	bge	a3,a4,93c <WS2812FillBuffSec+0xb0>
+ 93a:	8736                	mv	a4,a3
+	int d = mirror_dist(ledno);
+
+	switch (pattern)
+ 93c:	c041c603          	lbu	a2,-1020(gp) # 20000000 <pattern>
+ 940:	4785                	li	a5,1
+ 942:	0ff67693          	zext.b	a3,a2
+ 946:	08f60763          	beq	a2,a5,9d4 <WS2812FillBuffSec+0x148>
+ 94a:	0c968763          	beq	a3,s1,a18 <WS2812FillBuffSec+0x18c>
+ 94e:	10069163          	bnez	a3,a50 <WS2812FillBuffSec+0x1c4>
+	{
+		case 0: // Mirror rainbow (symmetric from both ends)
+		{
+			uint8_t hue = (uint8_t)(f * 2u + (uint32_t)d * 42u);
+ 952:	00271693          	slli	a3,a4,0x2
+ 956:	96ba                	add	a3,a3,a4
+ 958:	068a                	slli	a3,a3,0x2
+ 95a:	9736                	add	a4,a4,a3
+ 95c:	953a                	add	a0,a0,a4
+ 95e:	0506                	slli	a0,a0,0x1
+			return hsv_dim(hue, 255);
+ 960:	0ff00593          	li	a1,255
+ 964:	0fe57513          	andi	a0,a0,254
+			uint8_t tw = (uint8_t)(seed + (uint8_t)(f * 11u));
+			if ((tw & 0xe0u) == 0xe0u)
+			{
+				return hsv_dim((uint8_t)(f + seed), 255);
+			}
+			return hsv_dim((uint8_t)(205u + d * 14), MIN_VISIBLE_V);
+ 968:	35d9                	jal	82e <hsv_dim>
+		ptr[0] = bitquartets[(ledval24bit>>12)&0xf];
+ 96a:	00b55693          	srli	a3,a0,0xb
+ 96e:	6705                	lui	a4,0x1
+ 970:	f8870713          	addi	a4,a4,-120 # f88 <bitquartets.0>
+ 974:	8af9                	andi	a3,a3,30
+ 976:	96ba                	add	a3,a3,a4
+ 978:	0006d683          	lhu	a3,0(a3)
+		ptr += 6;
+ 97c:	0431                	addi	s0,s0,12
+		ptr[0] = bitquartets[(ledval24bit>>12)&0xf];
+ 97e:	fed41a23          	sh	a3,-12(s0)
+		ptr[1] = bitquartets[(ledval24bit>>8)&0xf];
+ 982:	00755693          	srli	a3,a0,0x7
+ 986:	8af9                	andi	a3,a3,30
+ 988:	96ba                	add	a3,a3,a4
+ 98a:	0006d683          	lhu	a3,0(a3)
+ 98e:	fed41b23          	sh	a3,-10(s0)
+		ptr[2] = bitquartets[(ledval24bit>>4)&0xf];
+ 992:	00355693          	srli	a3,a0,0x3
+ 996:	8af9                	andi	a3,a3,30
+ 998:	96ba                	add	a3,a3,a4
+ 99a:	0006d683          	lhu	a3,0(a3)
+ 99e:	fed41c23          	sh	a3,-8(s0)
+		ptr[3] = bitquartets[(ledval24bit>>0)&0xf];
+ 9a2:	00f57693          	andi	a3,a0,15
+ 9a6:	0686                	slli	a3,a3,0x1
+ 9a8:	96ba                	add	a3,a3,a4
+ 9aa:	0006d683          	lhu	a3,0(a3)
+ 9ae:	fed41d23          	sh	a3,-6(s0)
+		ptr[4] = bitquartets[(ledval24bit>>20)&0xf];
+ 9b2:	01455693          	srli	a3,a0,0x14
+		ptr[5] = bitquartets[(ledval24bit>>16)&0xf];
+ 9b6:	813d                	srli	a0,a0,0xf
+		ptr[4] = bitquartets[(ledval24bit>>20)&0xf];
+ 9b8:	0686                	slli	a3,a3,0x1
+		ptr[5] = bitquartets[(ledval24bit>>16)&0xf];
+ 9ba:	8979                	andi	a0,a0,30
+		ptr[4] = bitquartets[(ledval24bit>>20)&0xf];
+ 9bc:	96ba                	add	a3,a3,a4
+		ptr[5] = bitquartets[(ledval24bit>>16)&0xf];
+ 9be:	972a                	add	a4,a4,a0
+		ptr[4] = bitquartets[(ledval24bit>>20)&0xf];
+ 9c0:	0006d683          	lhu	a3,0(a3)
+		ptr[5] = bitquartets[(ledval24bit>>16)&0xf];
+ 9c4:	00075703          	lhu	a4,0(a4)
+		ptr[4] = bitquartets[(ledval24bit>>20)&0xf];
+ 9c8:	fed41e23          	sh	a3,-4(s0)
+		ptr[5] = bitquartets[(ledval24bit>>16)&0xf];
+ 9cc:	fee41f23          	sh	a4,-2(s0)
+		uint32_t ledval24bit = WS2812BLEDCallback( place++ );
+ 9d0:	46a2                	lw	a3,8(sp)
+ 9d2:	bdf9                	j	8b0 <WS2812FillBuffSec+0x24>
+			int step = (int)((f / 18u) % 6u);
+ 9d4:	45c9                	li	a1,18
+ 9d6:	c83a                	sw	a4,16(sp)
+ 9d8:	ee8ff0ef          	jal	c0 <__hidden___udivsi3>
+ 9dc:	4599                	li	a1,6
+ 9de:	f0eff0ef          	jal	ec <__umodsi3>
+			int active_d = (step < 3) ? step : (5 - step); // 0,1,2,2,1,0
+ 9e2:	4742                	lw	a4,16(sp)
+			int step = (int)((f / 18u) % 6u);
+ 9e4:	86aa                	mv	a3,a0
+			int active_d = (step < 3) ? step : (5 - step); // 0,1,2,2,1,0
+ 9e6:	00a4f463          	bgeu	s1,a0,9ee <WS2812FillBuffSec+0x162>
+ 9ea:	4695                	li	a3,5
+ 9ec:	8e89                	sub	a3,a3,a0
+			uint8_t v = (d == active_d) ? 255 : (uint8_t)(MIN_VISIBLE_V + 28u * (2 - d));
+ 9ee:	0ff00593          	li	a1,255
+ 9f2:	00d70c63          	beq	a4,a3,a0a <WS2812FillBuffSec+0x17e>
+ 9f6:	40e48733          	sub	a4,s1,a4
+ 9fa:	00371593          	slli	a1,a4,0x3
+ 9fe:	8d99                	sub	a1,a1,a4
+ a00:	058a                	slli	a1,a1,0x2
+ a02:	04858593          	addi	a1,a1,72
+ a06:	0ff5f593          	zext.b	a1,a1
+			return hsv_dim((uint8_t)(24u + (uint32_t)step * 17u), v);
+ a0a:	00451713          	slli	a4,a0,0x4
+ a0e:	953a                	add	a0,a0,a4
+ a10:	0561                	addi	a0,a0,24
+			return hsv_dim((uint8_t)(205u + d * 14), MIN_VISIBLE_V);
+ a12:	0ff57513          	zext.b	a0,a0
+ a16:	bf89                	j	968 <WS2812FillBuffSec+0xdc>
+			uint8_t w = sintable[(uint8_t)(f * 3u + (uint32_t)d * 64u)];
+ a18:	0ff77713          	zext.b	a4,a4
+ a1c:	00151693          	slli	a3,a0,0x1
+ a20:	00671593          	slli	a1,a4,0x6
+ a24:	96aa                	add	a3,a3,a0
+ a26:	96ae                	add	a3,a3,a1
+ a28:	6605                	lui	a2,0x1
+ a2a:	0ff6f693          	zext.b	a3,a3
+ a2e:	e8860613          	addi	a2,a2,-376 # e88 <sintable>
+ a32:	96b2                	add	a3,a3,a2
+			uint8_t v = (uint8_t)(MIN_VISIBLE_V + (w >> 1));
+ a34:	0006c583          	lbu	a1,0(a3)
+			uint8_t hue = (uint8_t)(150u + (uint32_t)d * 18u + (f >> 3));
+ a38:	00371693          	slli	a3,a4,0x3
+ a3c:	810d                	srli	a0,a0,0x3
+ a3e:	9736                	add	a4,a4,a3
+			uint8_t v = (uint8_t)(MIN_VISIBLE_V + (w >> 1));
+ a40:	8185                	srli	a1,a1,0x1
+			uint8_t hue = (uint8_t)(150u + (uint32_t)d * 18u + (f >> 3));
+ a42:	f9650513          	addi	a0,a0,-106
+ a46:	0706                	slli	a4,a4,0x1
+ a48:	953a                	add	a0,a0,a4
+			return hsv_dim(hue, v);
+ a4a:	04858593          	addi	a1,a1,72
+ a4e:	b7d1                	j	a12 <WS2812FillBuffSec+0x186>
+			uint8_t seed = rands[(uint8_t)((d * 33 + (int)(f >> 1)) & 0xff)];
+ a50:	0ff77713          	zext.b	a4,a4
+ a54:	00571693          	slli	a3,a4,0x5
+ a58:	00155593          	srli	a1,a0,0x1
+ a5c:	96ba                	add	a3,a3,a4
+ a5e:	96ae                	add	a3,a3,a1
+ a60:	6605                	lui	a2,0x1
+ a62:	d8860613          	addi	a2,a2,-632 # d88 <rands>
+ a66:	0ff6f693          	zext.b	a3,a3
+			uint8_t tw = (uint8_t)(seed + (uint8_t)(f * 11u));
+ a6a:	0ff57513          	zext.b	a0,a0
+			uint8_t seed = rands[(uint8_t)((d * 33 + (int)(f >> 1)) & 0xff)];
+ a6e:	96b2                	add	a3,a3,a2
+ a70:	0006c603          	lbu	a2,0(a3)
+			uint8_t tw = (uint8_t)(seed + (uint8_t)(f * 11u));
+ a74:	00151693          	slli	a3,a0,0x1
+ a78:	96aa                	add	a3,a3,a0
+ a7a:	068a                	slli	a3,a3,0x2
+ a7c:	8e89                	sub	a3,a3,a0
+ a7e:	96b2                	add	a3,a3,a2
+			if ((tw & 0xe0u) == 0xe0u)
+ a80:	0e06f693          	andi	a3,a3,224
+ a84:	0e000593          	li	a1,224
+ a88:	00b69663          	bne	a3,a1,a94 <WS2812FillBuffSec+0x208>
+				return hsv_dim((uint8_t)(f + seed), 255);
+ a8c:	9532                	add	a0,a0,a2
+ a8e:	0ff00593          	li	a1,255
+ a92:	b741                	j	a12 <WS2812FillBuffSec+0x186>
+			return hsv_dim((uint8_t)(205u + d * 14), MIN_VISIBLE_V);
+ a94:	00371513          	slli	a0,a4,0x3
+ a98:	8d19                	sub	a0,a0,a4
+ a9a:	0506                	slli	a0,a0,0x1
+ a9c:	fcd50513          	addi	a0,a0,-51
+ aa0:	04800593          	li	a1,72
+ aa4:	b7bd                	j	a12 <WS2812FillBuffSec+0x186>
+
+00000aa6 <DMA1_Channel3_IRQHandler>:
+	}
+}
+#else
+void DMA1_Channel3_IRQHandler( void ) __attribute__((interrupt));
+void DMA1_Channel3_IRQHandler( void ) 
+{
+ aa6:	fd410113          	addi	sp,sp,-44
+ aaa:	c23e                	sw	a5,4(sp)
+	//GPIOD->BSHR = 1;	 // Turn on GPIOD0 for profiling
+
+	// Backup flags.
+	volatile int intfr = DMA1->INTFR;
+ aac:	400207b7          	lui	a5,0x40020
+ ab0:	439c                	lw	a5,0(a5)
+{
+ ab2:	d406                	sw	ra,40(sp)
+ ab4:	d216                	sw	t0,36(sp)
+ ab6:	d01a                	sw	t1,32(sp)
+ ab8:	ce1e                	sw	t2,28(sp)
+ aba:	cc2a                	sw	a0,24(sp)
+ abc:	ca2e                	sw	a1,20(sp)
+ abe:	c832                	sw	a2,16(sp)
+ ac0:	c636                	sw	a3,12(sp)
+ ac2:	c43a                	sw	a4,8(sp)
+	volatile int intfr = DMA1->INTFR;
+ ac4:	c03e                	sw	a5,0(sp)
+	do
+	{
+		// Clear all possible flags.
+		DMA1->INTFCR = DMA1_IT_GL3;
+ ac6:	400207b7          	lui	a5,0x40020
+ aca:	10000713          	li	a4,256
+ ace:	c3d8                	sw	a4,4(a5)
+
+		// Strange note: These are backwards.  DMA1_IT_HT3 should be HALF and
+		// DMA1_IT_TC3 should be COMPLETE.  But for some reason, doing this causes
+		// LED jitter.  I am henseforth flipping the order.
+
+		if( intfr & DMA1_IT_HT3 )
+ ad0:	4782                	lw	a5,0(sp)
+ ad2:	4007f793          	andi	a5,a5,1024
+ ad6:	c791                	beqz	a5,ae2 <DMA1_Channel3_IRQHandler+0x3c>
+		{
+			// Halfwaay (Fill in first part)
+			WS2812FillBuffSec( WS2812dmabuff, DMA_BUFFER_LEN / 2, 1 );
+ ad8:	4605                	li	a2,1
+ ada:	45e1                	li	a1,24
+ adc:	c1818513          	addi	a0,gp,-1000 # 20000014 <WS2812dmabuff>
+ ae0:	3375                	jal	88c <WS2812FillBuffSec>
+		}
+		if( intfr & DMA1_IT_TC3 )
+ ae2:	4782                	lw	a5,0(sp)
+ ae4:	2007f793          	andi	a5,a5,512
+ ae8:	c791                	beqz	a5,af4 <DMA1_Channel3_IRQHandler+0x4e>
+		{
+			// Complete (Fill in second part)
+			WS2812FillBuffSec( WS2812dmabuff + DMA_BUFFER_LEN / 2, DMA_BUFFER_LEN / 2, 0 );
+ aea:	4601                	li	a2,0
+ aec:	45e1                	li	a1,24
+ aee:	c4818513          	addi	a0,gp,-952 # 20000044 <WS2812dmabuff+0x30>
+ af2:	3b69                	jal	88c <WS2812FillBuffSec>
+		}
+		intfr = DMA1->INTFR;
+ af4:	400207b7          	lui	a5,0x40020
+ af8:	439c                	lw	a5,0(a5)
+ afa:	c03e                	sw	a5,0(sp)
+	} while( intfr & DMA1_IT_GL3 );
+ afc:	4782                	lw	a5,0(sp)
+ afe:	1007f793          	andi	a5,a5,256
+ b02:	f3f1                	bnez	a5,ac6 <DMA1_Channel3_IRQHandler+0x20>
+
+	//GPIOD->BSHR = 1<<16; // Turn off GPIOD0 for profiling
+}
+ b04:	50a2                	lw	ra,40(sp)
+ b06:	5292                	lw	t0,36(sp)
+ b08:	5302                	lw	t1,32(sp)
+ b0a:	43f2                	lw	t2,28(sp)
+ b0c:	4562                	lw	a0,24(sp)
+ b0e:	45d2                	lw	a1,20(sp)
+ b10:	4642                	lw	a2,16(sp)
+ b12:	46b2                	lw	a3,12(sp)
+ b14:	4722                	lw	a4,8(sp)
+ b16:	4792                	lw	a5,4(sp)
+ b18:	02c10113          	addi	sp,sp,44
+ b1c:	30200073          	mret
+
+00000b20 <main>:
+		}
+	}
+}
+
+int main(void)
+{
+ b20:	1151                	addi	sp,sp,-12
+ b22:	c406                	sw	ra,8(sp)
+ b24:	c222                	sw	s0,4(sp)
+ b26:	c026                	sw	s1,0(sp)
+	SystemInit();
+ b28:	3cfd                	jal	626 <SystemInit>
+	uint32_t targend = SysTick->CNT + n;
+ b2a:	e000f6b7          	lui	a3,0xe000f
+ b2e:	4698                	lw	a4,8(a3)
+ b30:	000927b7          	lui	a5,0x92
+ b34:	7c078793          	addi	a5,a5,1984 # 927c0 <ws2812_6led_safe.c.75633164+0x90073>
+ b38:	973e                	add	a4,a4,a5
+	while( ((int32_t)( SysTick->CNT - targend )) < 0 );
+ b3a:	469c                	lw	a5,8(a3)
+ b3c:	8f99                	sub	a5,a5,a4
+ b3e:	fe07cee3          	bltz	a5,b3a <main+0x1a>
+	Delay_Ms(100);
+
+	printf("\r\nws2812_6led_safe start\r\n");
+ b42:	6505                	lui	a0,0x1
+ b44:	cb050513          	addi	a0,a0,-848 # cb0 <main+0x190>
+ b48:	34b1                	jal	594 <puts>
+	printf("DATA pin: PC6 (WS2812 DIN), LED_COUNT=%u\r\n", (unsigned)NR_LEDS);
+ b4a:	6505                	lui	a0,0x1
+ b4c:	4599                	li	a1,6
+ b4e:	ccc50513          	addi	a0,a0,-820 # ccc <main+0x1ac>
+ b52:	3405                	jal	572 <printf>
+	printf("MAX_BRIGHTNESS=%u/255, MIN_VISIBLE_V=%u\r\n", (unsigned)MAX_BRIGHTNESS, (unsigned)MIN_VISIBLE_V);
+ b54:	6505                	lui	a0,0x1
+ b56:	04800613          	li	a2,72
+ b5a:	02000593          	li	a1,32
+ b5e:	cf850513          	addi	a0,a0,-776 # cf8 <main+0x1d8>
+ b62:	3c01                	jal	572 <printf>
+	printf("Mode: mirrored patterns (symmetric 0<->5,1<->4,2<->3)\r\n");
+ b64:	6505                	lui	a0,0x1
+ b66:	d2450513          	addi	a0,a0,-732 # d24 <main+0x204>
+ b6a:	342d                	jal	594 <puts>
+	printf("Patterns cycle every ~10s\r\n");
+ b6c:	6505                	lui	a0,0x1
+ b6e:	d5c50513          	addi	a0,a0,-676 # d5c <main+0x23c>
+ b72:	340d                	jal	594 <puts>
+	R16_SPI0_DMA_END = ( (uint32_t)WS2812dmabuff + (DMA_BUFFER_LEN * 2) );
+	R8_SPI0_CTRL_CFG |= RB_SPI_BIT_ORDER;
+
+	NVIC_EnableIRQ( SPI0_IRQn );
+#else
+	RCC->AHBPCENR |= RCC_AHBPeriph_DMA1;
+ b74:	400217b7          	lui	a5,0x40021
+ b78:	4bd8                	lw	a4,20(a5)
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOC | RCC_APB2Periph_SPI1;
+ b7a:	6685                	lui	a3,0x1
+ b7c:	06c1                	addi	a3,a3,16 # 1010 <_data_lma+0x68>
+	RCC->AHBPCENR |= RCC_AHBPeriph_DMA1;
+ b7e:	00176713          	ori	a4,a4,1
+ b82:	cbd8                	sw	a4,20(a5)
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOC | RCC_APB2Periph_SPI1;
+ b84:	4f98                	lw	a4,24(a5)
+
+	SPI1->DATAR = 0; // Set SPI line Low.
+
+	//DMA1_Channel3 is for SPI1TX
+	DMA1_Channel3->PADDR = (uint32_t)&SPI1->DATAR;
+	DMA1_Channel3->MADDR = (uint32_t)WS2812dmabuff;
+ b86:	c1818413          	addi	s0,gp,-1000 # 20000014 <WS2812dmabuff>
+	RCC->APB2PCENR |= RCC_APB2Periph_GPIOC | RCC_APB2Periph_SPI1;
+ b8a:	8f55                	or	a4,a4,a3
+ b8c:	cf98                	sw	a4,24(a5)
+	GPIOC->CFGLR &= ~(0xf<<(4*6));
+ b8e:	400117b7          	lui	a5,0x40011
+ b92:	4398                	lw	a4,0(a5)
+ b94:	f10006b7          	lui	a3,0xf1000
+ b98:	16fd                	addi	a3,a3,-1 # f0ffffff <_eusrstack+0xd0fff7ff>
+ b9a:	8f75                	and	a4,a4,a3
+ b9c:	c398                	sw	a4,0(a5)
+	GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_PP_AF)<<(4*6);
+ b9e:	4398                	lw	a4,0(a5)
+ ba0:	090006b7          	lui	a3,0x9000
+ ba4:	8f55                	or	a4,a4,a3
+ ba6:	c398                	sw	a4,0(a5)
+	SPI1->CTLR1 = 
+ ba8:	7775                	lui	a4,0xffffd
+ baa:	400137b7          	lui	a5,0x40013
+ bae:	b1c70713          	addi	a4,a4,-1252 # ffffcb1c <_eusrstack+0xdfffc31c>
+ bb2:	00e79023          	sh	a4,0(a5) # 40013000 <_eusrstack+0x20012800>
+	SPI1->CTLR2 = SPI_CTLR2_TXDMAEN;  // Enable Tx buffer DMA
+ bb6:	4709                	li	a4,2
+ bb8:	00e79223          	sh	a4,4(a5)
+	SPI1->HSCR = 1; // Enable high-speed read mode
+ bbc:	4705                	li	a4,1
+ bbe:	02e79223          	sh	a4,36(a5)
+	SPI1->CTLR1 |= CTLR1_SPE_Set; // Enable SPI
+ bc2:	0007d703          	lhu	a4,0(a5)
+	NVIC->IENR[((uint32_t)(IRQn) >> 5)] = (1 << ((uint32_t)(IRQn) & 0x1F));
+ bc6:	010006b7          	lui	a3,0x1000
+ bca:	04076713          	ori	a4,a4,64
+ bce:	00e79023          	sh	a4,0(a5)
+	DMA1_Channel3->PADDR = (uint32_t)&SPI1->DATAR;
+ bd2:	40013737          	lui	a4,0x40013
+	SPI1->DATAR = 0; // Set SPI line Low.
+ bd6:	00079623          	sh	zero,12(a5)
+	DMA1_Channel3->PADDR = (uint32_t)&SPI1->DATAR;
+ bda:	0731                	addi	a4,a4,12 # 4001300c <_eusrstack+0x2001280c>
+ bdc:	400207b7          	lui	a5,0x40020
+ be0:	df98                	sw	a4,56(a5)
+	DMA1_Channel3->MADDR = (uint32_t)WS2812dmabuff;
+ be2:	dfc0                	sw	s0,60(a5)
+	DMA1_Channel3->CNTR  = 0;// sizeof( bufferset )/2; // Number of unique copies.  (Don't start, yet!)
+	DMA1_Channel3->CFGR  =
+ be4:	670d                	lui	a4,0x3
+	DMA1_Channel3->CNTR  = 0;// sizeof( bufferset )/2; // Number of unique copies.  (Don't start, yet!)
+ be6:	0207aa23          	sw	zero,52(a5) # 40020034 <_eusrstack+0x2001f834>
+	DMA1_Channel3->CFGR  =
+ bea:	59670713          	addi	a4,a4,1430 # 3596 <ws2812_6led_safe.c.75633164+0xe49>
+ bee:	db98                	sw	a4,48(a5)
+ bf0:	e000e737          	lui	a4,0xe000e
+ bf4:	10d72023          	sw	a3,256(a4) # e000e100 <_eusrstack+0xc000d900>
+		DMA_DIR_PeripheralDST |
+		DMA_IT_TC | DMA_IT_HT; // Transmission Complete + Half Empty Interrupts. 
+
+//	NVIC_SetPriority( DMA1_Channel3_IRQn, 0<<4 ); //We don't need to tweak priority.
+	NVIC_EnableIRQ( DMA1_Channel3_IRQn );
+	DMA1_Channel3->CFGR |= DMA_CFGR1_EN;
+ bf8:	5b98                	lw	a4,48(a5)
+ bfa:	00176713          	ori	a4,a4,1
+ bfe:	db98                	sw	a4,48(a5)
+
+	WS2812BDMAInit();
+
+	while (1)
+	{
+		while (WS2812BLEDInUse) { }
+ c00:	c0c1a783          	lw	a5,-1012(gp) # 20000008 <WS2812BLEDInUse>
+ c04:	fff5                	bnez	a5,c00 <main+0xe0>
+	uint32_t result; __ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mstatus": "=r"(result) );
+ c06:	300027f3          	csrr	a5,mstatus
+	result &= ~0x88; __ASM volatile( ADD_ARCH_ZICSR "csrw mstatus, %0" : : "r" (result) );
+ c0a:	f777f793          	andi	a5,a5,-137
+ c0e:	30079073          	csrw	mstatus,a5
+	WS2812BLEDInUse = 1;
+ c12:	4785                	li	a5,1
+ c14:	c0f1a623          	sw	a5,-1012(gp) # 20000008 <WS2812BLEDInUse>
+	DMA1_Channel3->CFGR &= ~DMA_Mode_Circular;
+ c18:	400207b7          	lui	a5,0x40020
+ c1c:	5b98                	lw	a4,48(a5)
+ c1e:	fdf77713          	andi	a4,a4,-33
+ c22:	db98                	sw	a4,48(a5)
+	DMA1_Channel3->CNTR  = 0;
+ c24:	0207aa23          	sw	zero,52(a5) # 40020034 <_eusrstack+0x2001f834>
+	DMA1_Channel3->MADDR = (uint32_t)WS2812dmabuff;
+ c28:	dfc0                	sw	s0,60(a5)
+	uint32_t result; __ASM volatile( ADD_ARCH_ZICSR "csrr %0," "mstatus": "=r"(result) );
+ c2a:	30002773          	csrr	a4,mstatus
+	result |= 0x88;  __ASM volatile( ADD_ARCH_ZICSR "csrw mstatus, %0" : : "r" (result) );
+ c2e:	08876713          	ori	a4,a4,136
+ c32:	30071073          	csrw	mstatus,a4
+	WS2812LEDs = leds;
+ c36:	4699                	li	a3,6
+ c38:	c0d1aa23          	sw	a3,-1004(gp) # 20000010 <WS2812LEDs>
+	WS2812FillBuffSec( WS2812dmabuff, DMA_BUFFER_LEN, 0 );
+ c3c:	4601                	li	a2,0
+	WS2812LEDPlace = -WS2812B_RESET_PERIOD;
+ c3e:	56d9                	li	a3,-10
+	WS2812FillBuffSec( WS2812dmabuff, DMA_BUFFER_LEN, 0 );
+ c40:	03000593          	li	a1,48
+ c44:	c1818513          	addi	a0,gp,-1000 # 20000014 <WS2812dmabuff>
+	WS2812LEDPlace = -WS2812B_RESET_PERIOD;
+ c48:	c0d1a823          	sw	a3,-1008(gp) # 2000000c <WS2812LEDPlace>
+	WS2812FillBuffSec( WS2812dmabuff, DMA_BUFFER_LEN, 0 );
+ c4c:	3181                	jal	88c <WS2812FillBuffSec>
+	DMA1_Channel3->CNTR = DMA_BUFFER_LEN; // Number of unique uint16_t entries.
+ c4e:	03000713          	li	a4,48
+ c52:	400207b7          	lui	a5,0x40020
+ c56:	97ba                	add	a5,a5,a4
+ c58:	c3d8                	sw	a4,4(a5)
+	DMA1_Channel3->CFGR |= DMA_Mode_Circular;
+ c5a:	4398                	lw	a4,0(a5)
+	uint32_t targend = SysTick->CNT + n;
+ c5c:	e000f6b7          	lui	a3,0xe000f
+ c60:	02076713          	ori	a4,a4,32
+ c64:	c398                	sw	a4,0(a5)
+ c66:	4698                	lw	a4,8(a3)
+ c68:	67c9                	lui	a5,0x12
+ c6a:	94078793          	addi	a5,a5,-1728 # 11940 <ws2812_6led_safe.c.75633164+0xf1f3>
+ c6e:	973e                	add	a4,a4,a5
+	while( ((int32_t)( SysTick->CNT - targend )) < 0 );
+ c70:	469c                	lw	a5,8(a3)
+ c72:	8f99                	sub	a5,a5,a4
+ c74:	fe07cee3          	bltz	a5,c70 <main+0x150>
+		WS2812BDMAStart(NR_LEDS);
+		Delay_Ms(12);
+		frame++;
+ c78:	c081a703          	lw	a4,-1016(gp) # 20000004 <frame>
+		if ((frame % 900u) == 0u)
+ c7c:	38400593          	li	a1,900
+		frame++;
+ c80:	0705                	addi	a4,a4,1
+ c82:	c0e1a423          	sw	a4,-1016(gp) # 20000004 <frame>
+		if ((frame % 900u) == 0u)
+ c86:	c081a503          	lw	a0,-1016(gp) # 20000004 <frame>
+ c8a:	c62ff0ef          	jal	ec <__umodsi3>
+ c8e:	f92d                	bnez	a0,c00 <main+0xe0>
+		{
+			pattern = (uint8_t)((pattern + 1u) & 0x03u);
+ c90:	c041c783          	lbu	a5,-1020(gp) # 20000000 <pattern>
+			printf("pattern=%u\r\n", (unsigned)pattern);
+ c94:	6505                	lui	a0,0x1
+ c96:	d7850513          	addi	a0,a0,-648 # d78 <main+0x258>
+			pattern = (uint8_t)((pattern + 1u) & 0x03u);
+ c9a:	0785                	addi	a5,a5,1
+ c9c:	8b8d                	andi	a5,a5,3
+ c9e:	c0f18223          	sb	a5,-1020(gp) # 20000000 <pattern>
+			printf("pattern=%u\r\n", (unsigned)pattern);
+ ca2:	c041c583          	lbu	a1,-1020(gp) # 20000000 <pattern>
+ ca6:	8cdff0ef          	jal	572 <printf>
+ caa:	bf99                	j	c00 <main+0xe0>
+ cac:	000a                	c.slli	zero,0x2
+ cae:	0000                	unimp
+ cb0:	0a0d                	addi	s4,s4,3
+ cb2:	38327377          	.insn	4, 0x38327377
+ cb6:	3231                	jal	5c2 <putchar+0x2>
+ cb8:	365f 656c 5f64      	.insn	6, 0x5f64656c365f
+ cbe:	65666173          	csrrsi	sp,hviprio1h,12
+ cc2:	7320                	.insn	2, 0x7320
+ cc4:	6174                	.insn	2, 0x6174
+ cc6:	7472                	.insn	2, 0x7472
+ cc8:	000d                	c.nop	3
+ cca:	0000                	unimp
+ ccc:	4144                	lw	s1,4(a0)
+ cce:	4154                	lw	a3,4(a0)
+ cd0:	7020                	.insn	2, 0x7020
+ cd2:	6e69                	lui	t3,0x1a
+ cd4:	203a                	.insn	2, 0x203a
+ cd6:	4350                	lw	a2,4(a4)
+ cd8:	2036                	.insn	2, 0x2036
+ cda:	5728                	lw	a0,104(a4)
+ cdc:	31383253          	.insn	4, 0x31383253
+ ce0:	2032                	.insn	2, 0x2032
+ ce2:	4944                	lw	s1,20(a0)
+ ce4:	294e                	.insn	2, 0x294e
+ ce6:	202c                	.insn	2, 0x202c
+ ce8:	454c                	lw	a1,12(a0)
+ cea:	5f44                	lw	s1,60(a4)
+ cec:	4e554f43          	.insn	4, 0x4e554f43
+ cf0:	3d54                	.insn	2, 0x3d54
+ cf2:	7525                	lui	a0,0xfffe9
+ cf4:	0a0d                	addi	s4,s4,3
+ cf6:	0000                	unimp
+ cf8:	414d                	li	sp,19
+ cfa:	5f58                	lw	a4,60(a4)
+ cfc:	5242                	lw	tp,48(sp)
+ cfe:	4749                	li	a4,18
+ d00:	5448                	lw	a0,44(s0)
+ d02:	454e                	lw	a0,208(sp)
+ d04:	253d5353          	.insn	4, 0x253d5353
+ d08:	2f75                	jal	14c4 <_data_lma+0x51c>
+ d0a:	3532                	.insn	2, 0x3532
+ d0c:	2c35                	jal	f48 <sintable+0xc0>
+ d0e:	4d20                	lw	s0,88(a0)
+ d10:	4e49                	li	t3,18
+ d12:	565f 5349 4249      	.insn	6, 0x42495349565f
+ d18:	454c                	lw	a1,12(a0)
+ d1a:	565f 253d 0d75      	.insn	6, 0x0d75253d565f
+ d20:	000a                	c.slli	zero,0x2
+ d22:	0000                	unimp
+ d24:	6f4d                	lui	t5,0x13
+ d26:	6564                	.insn	2, 0x6564
+ d28:	203a                	.insn	2, 0x203a
+ d2a:	696d                	lui	s2,0x1b
+ d2c:	7272                	.insn	2, 0x7272
+ d2e:	6465726f          	jal	tp,58374 <ws2812_6led_safe.c.75633164+0x55c27>
+ d32:	7020                	.insn	2, 0x7020
+ d34:	7461                	lui	s0,0xffff8
+ d36:	6574                	.insn	2, 0x6574
+ d38:	6e72                	.insn	2, 0x6e72
+ d3a:	73282073          	csrs	mhpmevent18h,a6
+ d3e:	6d79                	lui	s10,0x1e
+ d40:	656d                	lui	a0,0x1b
+ d42:	7274                	.insn	2, 0x7274
+ d44:	6369                	lui	t1,0x1a
+ d46:	3020                	.insn	2, 0x3020
+ d48:	2d3c                	.insn	2, 0x2d3c
+ d4a:	353e                	.insn	2, 0x353e
+ d4c:	312c                	.insn	2, 0x312c
+ d4e:	2d3c                	.insn	2, 0x2d3c
+ d50:	343e                	.insn	2, 0x343e
+ d52:	322c                	.insn	2, 0x322c
+ d54:	2d3c                	.insn	2, 0x2d3c
+ d56:	333e                	.insn	2, 0x333e
+ d58:	0d29                	addi	s10,s10,10 # 1e00a <ws2812_6led_safe.c.75633164+0x1b8bd>
+ d5a:	0000                	unimp
+ d5c:	6150                	.insn	2, 0x6150
+ d5e:	7474                	.insn	2, 0x7474
+ d60:	7265                	lui	tp,0xffff9
+ d62:	736e                	.insn	2, 0x736e
+ d64:	6320                	.insn	2, 0x6320
+ d66:	6379                	lui	t1,0x1e
+ d68:	656c                	.insn	2, 0x656c
+ d6a:	6520                	.insn	2, 0x6520
+ d6c:	6576                	.insn	2, 0x6576
+ d6e:	7972                	.insn	2, 0x7972
+ d70:	7e20                	.insn	2, 0x7e20
+ d72:	3031                	jal	57e <printf+0xc>
+ d74:	00000d73          	.insn	4, 0x0d73
+ d78:	6170                	.insn	2, 0x6170
+ d7a:	7474                	.insn	2, 0x7474
+ d7c:	7265                	lui	tp,0xffff9
+ d7e:	3d6e                	.insn	2, 0x3d6e
+ d80:	7525                	lui	a0,0xfffe9
+ d82:	0a0d                	addi	s4,s4,3
+ d84:	0000                	unimp
+	...
+
+00000d88 <rands>:
+ d88:	c667 7369 ff51 ec4a cd29 abba fbf2 46e3     g.isQ.J.)......F
+ d98:	c27c f854 e81b 8de7 5a76 632e 9f33 9ac9     |.T.....vZ.c3...
+ da8:	3266 b70d 5831 5aa3 5d25 1705 e958 d45e     f2..1X.Z%]..X.^.
+ db8:	b2ab c6cd b49b 1154 820e 4174 3d21 87dc     ......T...tA!=..
+ dc8:	e970 a13e e141 67fc 013e 977e dcea 966b     p.>.A..g>.~...k.
+ dd8:	388f 2a5c b0ec fb3b af32 543c 18ec 5cdb     .8\*..;.2.<T...\
+ de8:	1a02 43fe fafb 3aaa 29fb e6d1 3c05 947c     ...C...:.)...<|.
+ df8:	d875 61be f989 bb5c 99a8 950f ebb1 b3f1     u..a..\.........
+ e08:	ef05 00f7 a1e9 e53a 0bca d0cb 4748 bd64     ......:.....HGd.
+ e18:	231f a81e 7b1c c564 7314 c55a 4b5e 6379     .#...{d..sZ.^Kyc
+ e28:	703b 2464 9e11 dc09 d4aa f2ac 101b 3baf     ;pd$...........;
+ e38:	cd33 50e3 4748 5c15 6fbb 1922 9bba f57d     3..PHG.\.o"...}.
+ e48:	e10b 1c1a 237f 29f8 a4f8 131b cab5 e84e     .....#.)......N.
+ e58:	3298 e038 4d79 343d 5fbc 774e cbfa 056c     .28.yM=4._Nw..l.
+ e68:	86ac 2b21 1aaa a255 70be 73b5 043b d35c     ..!+..U..p.s;.\.
+ e78:	9436 afb3 f0e2 9ee4 324f 4915 82fd a94e     6.......O2.I..N.
+
+00000e88 <sintable>:
+ e88:	8380 8986 8f8c 9592 9c99 a29f a8a5 adab     ................
+ e98:	b3b0 b9b6 bebc c4c1 c9c6 cecb d3d0 d7d5     ................
+ ea8:	dcda e0de e4e2 e8e6 ebe9 eeed f1f0 f4f3     ................
+ eb8:	f6f5 f8f7 faf9 fcfb fdfc fefe fffe ffff     ................
+ ec8:	ffff ffff fefe fdfe fcfc fafb f8f9 f6f7     ................
+ ed8:	f4f5 f1f3 eef0 ebed e8e9 e4e6 e0e2 dcde     ................
+ ee8:	d7da d3d5 ced0 c9cb c4c6 bec1 b9bc b3b6     ................
+ ef8:	adb0 a8ab a2a5 9c9f 9599 8f92 898c 8386     ................
+ f08:	7d80 7679 7073 6a6d 6467 5e61 585b 5255     .}yvspmjgda^[XUR
+ f18:	4c4f 4749 4144 3c3e 3639 3134 2d2f 282a     OLIGDA><9641/-*(
+ f28:	2426 1f21 1b1d 181a 1416 1113 0e10 0b0d     &$!.............
+ f38:	090a 0708 0506 0404 0203 0102 0101 0101     ................
+ f48:	0101 0101 0101 0202 0403 0504 0706 0908     ................
+ f58:	0b0a 0e0d 1110 1413 1816 1b1a 1f1d 2421     ..............!$
+ f68:	2826 2d2a 312f 3634 3c39 413e 4744 4c49     &(*-/1469<>ADGIL
+ f78:	524f 5855 5e5b 6461 6a67 706d 7673 7d79     ORUX[^adgjmpsvy}
+
+00000f88 <bitquartets.0>:
+ f88:	8888 888e 88e8 88ee 8e88 8e8e 8ee8 8eee     ................
+ f98:	e888 e88e e8e8 e8ee ee88 ee8e eee8 eeee     ................
